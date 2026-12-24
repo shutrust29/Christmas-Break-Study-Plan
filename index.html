@@ -55,7 +55,7 @@
       <article class="day">
         <div class="day-head"><div><h2 id="flexibleHeading">Flexible Chemistry Homework</h2><div class="tags"><span class="tag chemistry">Chemistry</span><span class="tag deadline">Any day</span></div></div><span class="flexible-deadline">Due Sat 9 Jan 2027 · no time set</span></div>
         <div id="flexibleTasks"></div>
-        <div class="flexible-waiting" id="paper4Waiting"><span class="badge type">WAITING FOR TEACHER</span><span>Chemistry Paper 4 has not been sent yet. Add it when you receive it.</span></div>
+        <div class="flexible-waiting" id="paper4Waiting"><span class="badge type">WAITING FOR TEACHER</span><span>Chemistry Paper 4 has not been sent yet.</span></div>
       </article>
     </section>
     <main class="days" id="days"></main>
@@ -185,7 +185,7 @@
         if(!includeChemistry||(filter==="incomplete"&&done)||(filter==="completed"&&!done))return false;
         return !query||[...task,"Sat 9 Jan 2027"].join(" ").toLowerCase().includes(query);
       });
-      const waitingText="chemistry paper 4 waiting for teacher to send it add the paper when you receive it";
+      const waitingText="chemistry paper 4 waiting for teacher to send it";
       const showWaiting=includeChemistry&&filter!=="completed"&&(!query||waitingText.includes(query));
       section.hidden=!tasks.length&&!showWaiting;
       host.innerHTML="";
