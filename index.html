@@ -303,7 +303,7 @@
       {id:"2027-01-06",date:"Wed 6 Jan 2027",tasks:[["m-28","math","Math · Day 15 · Ch 5: Geometry","","Trigonometry & Bearings","1H: 213-220",""]]},
       {id:"2027-01-07",date:"Thu 7 Jan 2027",tasks:[["m-29","math","Math · Day 16 · Ch 5: Geometry","","3D trigonometry","1H: 251-255",""],["m-30","math","Math · Day 16 · Ch 5: Geometry","","Similarity and symmetry","2H: 248-255",""],["p-13","physics","Physics · Day 8 of 8","REVISE","Everything covered in Chapter 4","Chapter 4 notes",""]]},
       {id:"2027-01-08",date:"Fri 8 Jan 2027",deadline:true,tasks:[["m-31","math","Mathematics · Final Deadline","UPLOAD DEADLINE","Upload all Mathematics assignments to the website by 11:59 pm at the latest","Due 11:59 pm","Final submission deadline for the Christmas Break Mathematics plan."]]},
-      {id:"2027-01-09",date:"Sat 9 Jan 2027",deadline:true,tasks:[["p-14","physics","Physics · Final Deadline","UPLOAD DEADLINE","Upload all Physics assignments to the website by 10:00 pm at the latest","Due 10:00 pm","Final submission deadline for the Christmas Break Physics plan."]]}
+      {id:"2027-01-09",date:"Sat 9 Jan 2027",deadline:true,tasks:[["p-14","physics","Physics · Final Deadline","UPLOAD DEADLINE","Upload all Physics assignments to the website by 10:00 pm at the latest","Due 10:00 pm","Final submission deadline for the Christmas Break Physics plan."],["c-final-deadline","chemistry","Chemistry · Final Deadline","DEADLINE","Finish all Chemistry homework by Saturday 9 January","Due Sat 9 Jan","No time set."]]}
     ];
     const flexibleDueDate="2027-01-09";
     const flexibleTasks=[
@@ -462,7 +462,7 @@
         const card=el.querySelector(".day-card");
         if(canFold)el.querySelector(".fold-btn").addEventListener("click",()=>{unfolded[day.id]=folded;render()});
         (folded?[]:tasks).forEach(task=>{
-          const done=!!completed[task[0]],deadline=task[3]==="UPLOAD DEADLINE",kind=deadline?"deadline":task[1],row=document.createElement("label");
+          const done=!!completed[task[0]],deadline=task[3]==="UPLOAD DEADLINE"||task[3]==="DEADLINE",kind=deadline?"deadline":task[1],row=document.createElement("label");
           row.className="task s-"+kind+(done?" done":"");
           row.innerHTML=`<input class="check ${kind}" type="checkbox" ${done?"checked":""} data-id="${task[0]}"><div><div class="badges"><span class="badge ${kind}">${escapeHtml(task[2])}</span>${task[3]?`<span class="badge type">${escapeHtml(task[3])}</span>`:""}</div><div class="task-title">${escapeHtml(task[4])}</div><div class="meta">${task[5]?`<span class="ref">📄 ${escapeHtml(task[5])}</span>`:""}${task[6]?`<span class="note">⚠️ ${escapeHtml(task[6])}</span>`:""}</div></div>`;
           row.querySelector("input").addEventListener("change",()=>{if(completed[task[0]])delete completed[task[0]];else completed[task[0]]=true;save();render()});
