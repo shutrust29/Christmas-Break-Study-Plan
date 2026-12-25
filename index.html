@@ -242,6 +242,12 @@
 .sp .days .day.folded { padding-bottom: 16px; }
 .sp .day-card, .sp .task > div { min-width: 0; }
 .sp .task-title, .sp .meta { overflow-wrap: anywhere; }
+/* Use more of the screen on laptops, without changing the phone layout. */
+@media (min-width: 821px) {
+  .sp .app { max-width: 1600px; padding-left: clamp(24px, 3vw, 48px); padding-right: clamp(24px, 3vw, 48px); }
+  .sp .board { grid-template-columns: minmax(0, 1fr) minmax(300px, 26%); gap: 18px; }
+  .sp .subject-bars { max-width: 620px; }
+}
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
   <meta name="twitter:card" content="summary_large_image">
