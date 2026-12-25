@@ -1,0 +1,9 @@
+CHRISTMAS BREAK STUDY PLAN — INSTALLABLE APP
+
+1. Extract this ZIP and upload all its files together to a website with HTTPS. Opening index.html directly from Downloads is not enough for app installation.
+2. Open the website address on your phone.
+3. Android: use the Install app button or Chrome menu > Install app / Add to Home screen.
+   iPhone/iPad: in Safari, tap Share > Add to Home Screen > Add.
+4. Visit once online before using offline. Some fonts may fall back when offline.
+
+Progress is stored on each device and website address. Existing progress from a local file or another address will not automatically transfer.
