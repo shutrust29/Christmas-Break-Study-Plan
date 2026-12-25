@@ -554,6 +554,7 @@
     resetBtn.addEventListener("click",()=>resetModal.classList.add("open"));cancelReset.addEventListener("click",()=>resetModal.classList.remove("open"));confirmReset.addEventListener("click",()=>{completed={};save();resetModal.classList.remove("open");render()});resetModal.addEventListener("click",e=>{if(e.target===resetModal)e.target.classList.remove("open")});
     render();
     if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register(new URL("sw.js",document.baseURI)).catch(()=>{});
-  </script>
+    </script> <script data-goatcounter="https://shutrust29.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
