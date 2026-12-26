@@ -256,6 +256,7 @@
 .sp .task.either-day:hover,.sp.dark .task.either-day:hover{filter:brightness(.98)}
 .sp .badge.either-badge{background:var(--pop);color:#1c1915;border-radius:99px;padding:4px 9px;letter-spacing:.02em}
 .sp .either-hint{font-size:12px;font-weight:700;color:var(--pop-ink);margin-top:7px}
+.sp .bottom-nav .biology-icon{width:19px;height:19px;display:block}
 @media(max-width:700px){.sp .bottom-nav button{flex:1;min-width:0;padding:0 2px}}
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
@@ -298,7 +299,7 @@
   <div class="modal-backdrop" id="resetModal"><div class="modal"><h3>Reset all progress?</h3><p>This cannot be undone.</p><div class="modal-actions"><button class="cancel" id="cancelReset">Cancel</button><button class="confirm" id="confirmReset">Reset</button></div></div></div>
   <div class="modal-backdrop" id="calendarModal" role="dialog" aria-modal="true" aria-labelledby="calendarTitle"><div class="modal"><h3 id="calendarTitle">Calendar file downloaded</h3><p>Open the downloaded <b>.ics</b> file and import it into Google Calendar or Samsung Calendar. Google Calendar on the web: open <b>Settings → Import &amp; export</b> and choose the file.</p><div class="modal-actions"><button class="cancel" id="closeCalendarModal">Close</button></div></div></div>
   <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle"><div class="modal install-modal"><h3 id="installTitle">Add Study Plan to your Home Screen</h3><p id="installInstructions"></p><div class="modal-actions"><button class="cancel" id="closeInstall">Close</button></div></div></div>
-  <nav class="bottom-nav" aria-label="App navigation"><button id="navHome" class="active"><span>⌂</span>Today</button><button id="navMath"><span>∑</span>Math</button><button id="navPhysics"><span>⚛</span>Physics</button><button id="navChemistry"><span>⚗</span>Chemistry</button><button id="navBiology"><span>🧬</span>Biology</button><button id="navReset"><span>↻</span>Reset</button></nav>
+  <nav class="bottom-nav" aria-label="App navigation"><button id="navHome" class="active"><span>⌂</span>Today</button><button id="navMath"><span>∑</span>Math</button><button id="navPhysics"><span>⚛</span>Physics</button><button id="navChemistry"><span>⚗</span>Chemistry</button><button id="navBiology"><span><svg class="biology-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 2c0 8 12 8 12 20M18 2c0 8-12 8-12 20M7 5h10M8 9h8M8 15h8M7 19h10"/></svg></span>Biology</button><button id="navReset"><span>↻</span>Reset</button></nav>
   <script>
     const plan=[
       {id:"2026-12-22",date:"Tue 22 Dec 2026",tasks:[["p-1","physics","Physics · Day 1 of 8","SOLVE & CORRECT","Part 4.1 - Sets 1 & 2 (Classified Paper 4, Part 2)","Q1, 6, 8, 13, 14, 15, 22, 24, 26, 30, 50, 55, 57, 62, 63, 70, 71, 77, 79",""]]},
