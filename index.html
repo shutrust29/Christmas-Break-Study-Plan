@@ -248,6 +248,14 @@
   .sp .board { grid-template-columns: minmax(0, 1fr) minmax(300px, 26%); gap: 18px; }
   .sp .subject-bars { max-width: 620px; }
 }
+.sp .sbar.biology .fill{background:#ff925f}
+.sp .badge.biology{color:var(--pop-ink)}
+.sp .tag.biology{background:var(--pop-soft);color:var(--pop-ink)}
+.sp .check.biology:checked{background:var(--pop);border-color:var(--pop)}
+.sp .task.either-day,.sp.dark .task.either-day{background:var(--pop-soft);border-left:4px solid var(--pop)}
+.sp .task.either-day:hover,.sp.dark .task.either-day:hover{filter:brightness(.98)}
+.sp .badge.either-badge{background:var(--pop);color:#1c1915;border-radius:99px;padding:4px 9px;letter-spacing:.02em}
+.sp .either-hint{font-size:12px;font-weight:700;color:var(--pop-ink);margin-top:7px}
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -260,12 +268,13 @@
       <div class="header-actions"><button class="action-btn install-btn" id="installBtn">Install app</button><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☾</button><button class="action-btn" id="resetBtn">Reset</button></div>
     </header>
     <section class="hero">
-      <div class="hero-main"><span class="hero-kicker">22 Dec 2026 – 9 Jan 2027</span><h1 class="title">Christmas Break Study Plan</h1><p class="subtitle">Mathematics, Physics &amp; Chemistry</p></div>
+      <div class="hero-main"><span class="hero-kicker">22 Dec 2026 – 9 Jan 2027</span><h1 class="title">Christmas Break Study Plan</h1><p class="subtitle">Mathematics, Physics, Chemistry &amp; Biology</p></div>
       <div class="pring" id="ring" role="img" aria-label="Overall progress 0%"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="52"></circle><circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"></circle></svg><div class="ring-text"><strong id="overallPercent">0%</strong><small id="overallCount">0 of 65 tasks</small></div></div>
       <div class="subject-bars">
         <div class="sbar math"><span>Mathematics</span><div class="bar"><div class="fill" id="mathBar"></div></div><strong id="mathCount">0/31</strong></div>
         <div class="sbar physics"><span>Physics</span><div class="bar"><div class="fill" id="physBar"></div></div><strong id="physCount">0/14</strong></div>
         <div class="sbar chemistry"><span>Chemistry</span><div class="bar"><div class="fill" id="chemBar"></div></div><strong id="chemCount">0/20</strong></div>
+        <div class="sbar biology"><span>Biology</span><div class="bar"><div class="fill" id="bioBar"></div></div><strong id="bioCount">0/8</strong></div>
       </div>
     </section>
     <nav class="strip" id="strip" aria-label="Jump to a day"></nav>
@@ -273,7 +282,7 @@
       <section class="next" id="nextBox" aria-labelledby="nextHeading" hidden></section>
       <div class="due-group" id="dueGroup"></div>
     </div>
-    <nav class="toolbar"><div class="filters" id="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="math">Math</button><button class="filter" data-filter="physics">Physics</button><button class="filter" data-filter="chemistry">Chemistry</button><button class="filter" data-filter="incomplete">Pending</button><button class="filter" data-filter="completed">Completed</button></div><div class="search-wrap"><input class="search" id="search" type="search" placeholder="Search tasks…" aria-label="Search tasks"><button class="clear-search" id="clearSearch" aria-label="Clear search">×</button></div></nav>
+    <nav class="toolbar"><div class="filters" id="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="math">Math</button><button class="filter" data-filter="physics">Physics</button><button class="filter" data-filter="chemistry">Chemistry</button><button class="filter" data-filter="biology">Biology</button><button class="filter" data-filter="incomplete">Pending</button><button class="filter" data-filter="completed">Completed</button></div><div class="search-wrap"><input class="search" id="search" type="search" placeholder="Search tasks…" aria-label="Search tasks"><button class="clear-search" id="clearSearch" aria-label="Clear search">×</button></div></nav>
     <div class="quick-actions"><button id="todayBtn">◎ Today</button><button id="calendarBtn">Add to Calendar</button></div>
     <section class="flexible-section" id="flexibleSection" aria-labelledby="flexibleHeading" hidden>
       <article class="day">
@@ -311,6 +320,26 @@
       {id:"2027-01-08",date:"Fri 8 Jan 2027",deadline:true,tasks:[["m-31","math","Mathematics · Final Deadline","UPLOAD DEADLINE","Upload all Mathematics assignments to the website by 11:59 pm at the latest","Due 11:59 pm","Final submission deadline for the Christmas Break Mathematics plan."]]},
       {id:"2027-01-09",date:"Sat 9 Jan 2027",deadline:true,tasks:[["p-14","physics","Physics · Final Deadline","UPLOAD DEADLINE","Upload all Physics assignments to the website by 10:00 pm at the latest","Due 10:00 pm","Final submission deadline for the Christmas Break Physics plan."],["c-final-deadline","chemistry","Chemistry · Final Deadline","DEADLINE","Finish all Chemistry homework by Saturday 9 January","Due Sat 9 Jan","No time set."]]}
     ];
+    // Each pair shares the same task ID, so completing it on either day
+    // updates the other day as well without changing existing saved progress.
+    const eitherDayGroups=[
+      {days:["2026-12-27","2026-12-28"],label:"Sun 27 or Mon 28 Dec",topics:[
+        ["bio-rev-enzymes","Enzymes"],
+        ["bio-rev-nutrition","Nutrition and nutrients"],
+        ["bio-rev-digestion","Digestive system"]
+      ]},
+      {days:["2026-12-30","2026-12-31"],label:"Wed 30 or Thu 31 Dec",topics:[
+        ["bio-rev-cell","Cell structure"],
+        ["bio-rev-transport","Diffusion, osmosis and active transport"],
+        ["bio-rev-plants","Plant nutrition"]
+      ]}
+    ];
+    eitherDayGroups.forEach(group=>group.days.forEach(dayId=>{
+      const day=plan.find(item=>item.id===dayId);
+      group.topics.forEach(([id,title])=>day.tasks.push([id,"biology","Biology · Revision","REVISE",title,"","",group.label,group.days[1]]));
+    }));
+    plan.find(day=>day.id==="2026-12-29").tasks.push(["bio-paper-1","biology","Biology · Paper 2","SOLVE","Classified Paper 2","Enzymes, nutrition and nutrients, digestive system",""]);
+    plan.find(day=>day.id==="2027-01-01").tasks.push(["bio-paper-2","biology","Biology · Paper 2","SOLVE","Classified Paper 2","Cell structure, diffusion, osmosis, active transport and plant nutrition",""]);
     const flexibleDueDate="2027-01-09";
     const flexibleTasks=[
       ["chem-flex-p2-2018","chemistry","Chemistry · Paper 2 · 2018","PAST PAPER","Chemistry Past Paper 2 — 2018","Paper 2 · 2018","Complete any day before the deadline."],
@@ -388,7 +417,7 @@
       const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
       const createEvent=(task,dateId,extraDetail="")=>{
         const isDeadline=task[3]==="UPLOAD DEADLINE",date=dateId.replace(/-/g,"");
-        const detail=[task[2],task[3],task[5],task[6],extraDetail].filter(Boolean).join("\n");
+        const detail=[task[2],task[3],task[5],task[6],task[7]?"Complete once on either "+task[7]+".":"",extraDetail].filter(Boolean).join("\n");
         let start,end;
         if(isDeadline){
           const time=task[1]==="math"?"235900":"220000";
@@ -404,7 +433,7 @@
           const pad=n=>String(n).padStart(2,"0");
           end=`;VALUE=DATE:${next.getFullYear()}${pad(next.getMonth()+1)}${pad(next.getDate())}`;
         }
-        return["BEGIN:VEVENT",`UID:${task[0]}@christmas-break-study-plan`,`DTSTAMP:${stamp}`,`DTSTART${start}`,`DTEND${end}`,`SUMMARY:${calendarEscape(task[4])}`,`DESCRIPTION:${calendarEscape(detail)}`,"END:VEVENT"];
+        return["BEGIN:VEVENT",`UID:${task[0]}${task[7]?"-"+dateId:""}@christmas-break-study-plan`,`DTSTAMP:${stamp}`,`DTSTART${start}`,`DTEND${end}`,`SUMMARY:${calendarEscape(task[4])}`,`DESCRIPTION:${calendarEscape(detail)}`,"END:VEVENT"];
       };
       const events=[
         ...plan.flatMap(day=>day.tasks.map(task=>createEvent(task,day.id))),
@@ -416,8 +445,8 @@
       setTimeout(()=>URL.revokeObjectURL(url),1000);calendarModal.classList.add("open");
     }
     function updateStats(){
-      const totals={math:0,physics:0,chemistry:0},done={math:0,physics:0,chemistry:0};
-      plan.forEach(day=>day.tasks.forEach(task=>{totals[task[1]]++;if(completed[task[0]])done[task[1]]++}));
+      const totals={math:0,physics:0,chemistry:0,biology:0},done={math:0,physics:0,chemistry:0,biology:0},seen=new Set();
+      plan.forEach(day=>day.tasks.forEach(task=>{if(seen.has(task[0]))return;seen.add(task[0]);totals[task[1]]++;if(completed[task[0]])done[task[1]]++}));
       flexibleTasks.forEach(task=>{totals[task[1]]++;if(completed[task[0]])done[task[1]]++});
       const total=Object.values(totals).reduce((a,b)=>a+b,0),finished=Object.values(done).reduce((a,b)=>a+b,0),pct=(n,d)=>d?Math.round(n*100/d):0,overall=pct(finished,total);
       const ringLength=2*Math.PI*52;
@@ -425,9 +454,10 @@
       mathCount.textContent=done.math+"/"+totals.math;mathBar.style.width=pct(done.math,totals.math)+"%";
       physCount.textContent=done.physics+"/"+totals.physics;physBar.style.width=pct(done.physics,totals.physics)+"%";
       chemCount.textContent=done.chemistry+"/"+totals.chemistry;chemBar.style.width=pct(done.chemistry,totals.chemistry)+"%";
+      bioCount.textContent=done.biology+"/"+totals.biology;bioBar.style.width=pct(done.biology,totals.biology)+"%";
       return {totals,done};
     }
-    const subjectNames={math:"Math",physics:"Physics",chemistry:"Chemistry"};
+    const subjectNames={math:"Math",physics:"Physics",chemistry:"Chemistry",biology:"Biology"};
     const examKey=(id,i)=>id+"#"+i;
     const isExamDone=(id,i)=>!!completed[id]||!!completed[examKey(id,i)];
     const examsDone=(id,count)=>{let n=0;for(let i=0;i<count;i++)if(isExamDone(id,i))n++;return n};
@@ -448,7 +478,7 @@
       plan.forEach(day=>{
         const tasks=day.tasks.filter(task=>{
           const done=!!completed[task[0]];
-          if((filter==="math"||filter==="physics"||filter==="chemistry")&&task[1]!==filter)return false;
+          if((filter==="math"||filter==="physics"||filter==="chemistry"||filter==="biology")&&task[1]!==filter)return false;
           if(filter==="incomplete"&&done)return false;
           if(filter==="completed"&&!done)return false;
           if(query&&![day.date,...task].join(" ").toLowerCase().includes(query))return false;
@@ -469,8 +499,8 @@
         if(canFold)el.querySelector(".fold-btn").addEventListener("click",()=>{unfolded[day.id]=folded;render()});
         (folded?[]:tasks).forEach(task=>{
           const done=!!completed[task[0]],deadline=task[3]==="UPLOAD DEADLINE"||task[3]==="DEADLINE",kind=deadline?"deadline":task[1],row=document.createElement("label");
-          row.className="task s-"+kind+(done?" done":"");
-          row.innerHTML=`<input class="check ${kind}" type="checkbox" ${done?"checked":""} data-id="${task[0]}"><div><div class="badges"><span class="badge ${kind}">${escapeHtml(task[2])}</span>${task[3]?`<span class="badge type">${escapeHtml(task[3])}</span>`:""}</div><div class="task-title">${escapeHtml(task[4])}</div><div class="meta">${task[5]?`<span class="ref">📄 ${escapeHtml(task[5])}</span>`:""}${task[6]?`<span class="note">⚠️ ${escapeHtml(task[6])}</span>`:""}</div></div>`;
+          row.className="task s-"+kind+(done?" done":"")+(task[7]?" either-day":"");
+          row.innerHTML=`<input class="check ${kind}" type="checkbox" ${done?"checked":""} data-id="${task[0]}" aria-label="Mark ${escapeHtml(task[4])} as done"><div><div class="badges"><span class="badge ${kind}">${escapeHtml(task[2])}</span>${task[3]?`<span class="badge type">${escapeHtml(task[3])}</span>`:""}${task[7]?'<span class="badge either-badge">Either day</span>':""}</div><div class="task-title">${escapeHtml(task[4])}</div>${task[7]?`<div class="either-hint">${escapeHtml(task[7])} · Complete once</div>`:""}<div class="meta">${task[5]?`<span class="ref">📄 ${escapeHtml(task[5])}</span>`:""}${task[6]?`<span class="note">⚠️ ${escapeHtml(task[6])}</span>`:""}</div></div>`;
           row.querySelector("input").addEventListener("change",()=>{if(completed[task[0]])delete completed[task[0]];else completed[task[0]]=true;save();render()});
           card.appendChild(row);
         });
@@ -487,7 +517,7 @@
     }
     function renderNext(today){
       const box=document.getElementById("nextBox"),overdue=[],todays=[];let upcoming=null;
-      plan.forEach(day=>{const open=day.tasks.filter(task=>!completed[task[0]]);if(day.id<today)open.forEach(task=>overdue.push({day,task}));else if(day.id===today)todays.push(...open);else if(!upcoming&&open.length)upcoming=day});
+      plan.forEach(day=>{const open=day.tasks.filter(task=>!completed[task[0]]);if(day.id<today)open.filter(task=>!task[8]||day.id===task[8]).forEach(task=>overdue.push({day,task}));else if(day.id===today)todays.push(...open);else if(!upcoming&&open.length)upcoming=day});
       const count=overdue.length+todays.length,papersDone=flexibleTasks.filter(task=>completed[task[0]]).length;
       const row=(task,from)=>`<label class="next-task"><input class="check ${task[1]}" type="checkbox" data-next="${task[0]}" aria-label="Mark ${escapeHtml(task[4])} as done"><span><b>${escapeHtml(task[4])}</b><small>${escapeHtml([subjectNames[task[1]],task[5],from?"from "+from:""].filter(Boolean).join(" · "))}</small></span></label>`;
       const shown=showAllOverdue?overdue:overdue.slice(0,3);
@@ -518,7 +548,7 @@
     }
     function renderFlexible(){
       const section=document.getElementById("flexibleSection"),host=document.getElementById("flexibleTasks");
-      const includeChemistry=filter!=="math"&&filter!=="physics";
+      const includeChemistry=filter!=="math"&&filter!=="physics"&&filter!=="biology";
       const tasks=flexibleTasks.filter(task=>{
         const done=!!completed[task[0]];
         if(!includeChemistry||(filter==="incomplete"&&done)||(filter==="completed"&&!done))return false;
@@ -554,7 +584,6 @@
     resetBtn.addEventListener("click",()=>resetModal.classList.add("open"));cancelReset.addEventListener("click",()=>resetModal.classList.remove("open"));confirmReset.addEventListener("click",()=>{completed={};save();resetModal.classList.remove("open");render()});resetModal.addEventListener("click",e=>{if(e.target===resetModal)e.target.classList.remove("open")});
     render();
     if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register(new URL("sw.js",document.baseURI)).catch(()=>{});
-    </script> <script data-goatcounter="https://shutrust29.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+  </script>
 </body>
 </html>
