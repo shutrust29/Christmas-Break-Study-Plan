@@ -293,11 +293,11 @@
       </div>
     </section>
     <section class="editor-panel" id="editorPanel" aria-label="Plan editing" hidden>
-      <div class="edit-row"><button id="ownerOpen" type="button">Sign in with email</button><button id="ownerPasskeySignIn" type="button">Sign in with passkey</button><button id="ownerPasskeyRegister" type="button" hidden>Set up passkey</button><button id="ownerSignOut" type="button" hidden>Sign out</button><span id="syncStatus" role="status">Preview only · loading shared plan…</span></div>
+      <div class="edit-row"><button id="ownerOpen" type="button">Sign in with email</button><button id="ownerPasskeySignIn" type="button">Sign in with passkey</button><button id="ownerPasskeyRegister" type="button" hidden>Set up passkey</button><button id="ownerSignOut" type="button" hidden>Sign out</button><span id="syncStatus" role="status">Loading shared plan…</span></div>
       <form id="ownerLogin" hidden><div class="edit-row"><label>Email<input id="ownerEmail" type="email" autocomplete="username" required></label><label>Password<input id="ownerPassword" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Sign in</button></div></form>
-      <div id="ownerTools" hidden><h2>Manage study plan</h2><p>Preview only: saving is disabled. When enabled, plan changes are visible to everyone; checkmarks stay on this device.</p>
+      <div id="ownerTools" hidden><h2>Manage study plan</h2><p>Plan changes are visible to everyone; checkmarks stay on this device.</p>
         <form id="deadlineForm"><div class="edit-row"><label>Subject deadline<select id="deadlineSubject"><option value="math">Math</option><option value="physics">Physics</option><option value="chemistry">Chemistry</option><option value="biology">Biology</option><option value="english">English</option></select></label><label>New date<input id="deadlineDate" type="date" required></label><button class="primary" type="submit">Save deadline</button></div><p>Changing a subject deadline removes its previous deadline time.</p></form>
-        <form id="homeworkForm"><h2>Add or edit homework</h2><div class="edit-row"><label>Homework<input id="homeworkTitle" maxlength="240" required></label><label>Subject<select id="homeworkSubject"><option value="math">Math</option><option value="physics">Physics</option><option value="chemistry">Chemistry</option><option value="biology">Biology</option><option value="english">English</option></select></label><label>Deadline (optional)<input id="homeworkDate" type="date"></label><label>Pages (optional)<input id="homeworkPages" maxlength="240" placeholder="e.g. 1H: 58-59"></label><label>Questions (optional)<input id="homeworkQuestions" maxlength="240" placeholder="e.g. All except Q3, 7"></label><button class="primary" type="submit">Save homework</button><button id="homeworkCancel" type="button" hidden>Cancel edit</button></div></form><div id="ownerHomeworkList"></div>
+        <form id="homeworkForm"><h2>Add or edit a task</h2><div class="edit-row"><label>Type<select id="homeworkType"><option value="homework">Homework</option><option value="revise">Revise</option></select></label><label>Task<input id="homeworkTitle" maxlength="240" required></label><label>Subject<select id="homeworkSubject"><option value="math">Math</option><option value="physics">Physics</option><option value="chemistry">Chemistry</option><option value="biology">Biology</option><option value="english">English</option></select></label><label>Deadline (optional)<input id="homeworkDate" type="date"></label><label>Pages (optional)<input id="homeworkPages" maxlength="240" placeholder="e.g. 1H: 58-59"></label><label>Questions (optional)<input id="homeworkQuestions" maxlength="240" placeholder="e.g. All except Q3, 7"></label><button class="primary" type="submit">Save task</button><button id="homeworkCancel" type="button" hidden>Cancel edit</button></div></form><div id="ownerHomeworkList"></div>
       </div>
     </section>
     <nav class="strip" id="strip" aria-label="Jump to a day"></nav>
@@ -319,7 +319,7 @@
         <div id="englishTasks"></div>
       </article>
     </section>
-    <section class="shared-homework" id="sharedHomework" hidden><h2>Additional homework</h2><div id="sharedHomeworkItems"></div></section>
+    <section class="shared-homework" id="sharedHomework" hidden><h2>Additional tasks</h2><div id="sharedHomeworkItems"></div></section>
     <main class="days" id="days"></main>
     <div class="empty" id="empty">No matching tasks found</div>
     <p class="footer">Progress is saved automatically on this device.</p>
@@ -666,7 +666,7 @@
     function normaliseShared(data){
       const input=data&&typeof data==="object"?data:{};
       const deadlines={};for(const key of Object.keys(DEFAULT_DEADLINES))if(validDate(input.deadlines?.[key]))deadlines[key]=input.deadlines[key];
-      const homework=Array.isArray(input.homework)?input.homework.filter(t=>t&&typeof t.id==="string"&&/^hw-[a-zA-Z0-9-]+$/.test(t.id)&&typeof t.title==="string"&&t.title.trim()&&t.title.length<=240&&Object.hasOwn(DEFAULT_DEADLINES,t.subject)&&(!t.date||validDate(t.date))).map(t=>({id:t.id,title:t.title,subject:t.subject,date:t.date||"",pages:typeof t.pages==="string"?t.pages.slice(0,240):"",questions:typeof t.questions==="string"?t.questions.slice(0,240):""})):[];
+      const homework=Array.isArray(input.homework)?input.homework.filter(t=>t&&typeof t.id==="string"&&/^hw-[a-zA-Z0-9-]+$/.test(t.id)&&typeof t.title==="string"&&t.title.trim()&&t.title.length<=240&&Object.hasOwn(DEFAULT_DEADLINES,t.subject)&&(!t.date||validDate(t.date))).map(t=>({id:t.id,title:t.title,subject:t.subject,type:t.type==="revise"?"revise":"homework",date:t.date||"",pages:typeof t.pages==="string"?t.pages.slice(0,240):"",questions:typeof t.questions==="string"?t.questions.slice(0,240):""})):[];
       return {deadlines,homework};
     }
     function applySharedData(){
@@ -693,14 +693,14 @@
       const list=sharedData.homework.filter(t=>{
         const done=!!completed[t.id];if(Object.hasOwn(DEFAULT_DEADLINES,filter)&&t.subject!==filter)return false;
         if(filter==="incomplete"&&done||filter==="completed"&&!done)return false;
-        return !query||[t.title,t.subject,t.date,t.pages,t.questions,formatSharedDate(t.date)].join(" ").toLowerCase().includes(query);
+        return !query||[t.title,t.subject,t.type,t.date,t.pages,t.questions,formatSharedDate(t.date)].join(" ").toLowerCase().includes(query);
       });
       section.hidden=!list.length;
       for(const t of list){const row=document.createElement("label");row.className="task s-"+t.subject+(completed[t.id]?" done":"");
         const box=document.createElement("input");box.type="checkbox";box.className="check "+t.subject;box.checked=!!completed[t.id];box.setAttribute("aria-label","Mark "+t.title+" as done");
         box.addEventListener("change",()=>{if(box.checked)completed[t.id]=true;else delete completed[t.id];save();render()});
         const text=document.createElement("div"),badge=document.createElement("div"),title=document.createElement("div"),meta=document.createElement("div");
-        badge.className="badge "+t.subject;badge.textContent=subjectNames[t.subject]+" · Homework";title.className="task-title";title.textContent=t.title;meta.className="meta";meta.textContent=t.date?"Due "+formatSharedDate(t.date)+" · no time set":"No deadline";
+        badge.className="badge "+t.subject;badge.textContent=subjectNames[t.subject]+" · "+(t.type==="revise"?"Revise":"Homework");title.className="task-title";title.textContent=t.title;meta.className="meta";meta.textContent=t.date?"Due "+formatSharedDate(t.date)+" · no time set":"No deadline";
         if(t.pages){const page=document.createElement("span");page.className="ref";page.textContent="📄 "+t.pages;meta.append(page)}
         if(t.questions){const questions=document.createElement("span");questions.className="ref";questions.textContent="📄 "+t.questions;meta.append(questions)}
         text.append(badge,title,meta);row.append(box,text);host.append(row)}
@@ -713,9 +713,9 @@
       const subject=byId("deadlineSubject").value;byId("deadlineDate").value=sharedData.deadlines[subject]||DEFAULT_DEADLINES[subject];
       const host=byId("ownerHomeworkList");host.replaceChildren();
       for(const task of sharedData.homework){const row=document.createElement("div"),label=document.createElement("span"),edit=document.createElement("button"),remove=document.createElement("button");row.className="edit-list-item";
-        label.textContent=task.title+" · "+subjectNames[task.subject]+" · "+formatSharedDate(task.date);edit.type=remove.type="button";edit.textContent="Edit";remove.textContent="Remove";
-        edit.addEventListener("click",()=>{editingHomework=task.id;byId("homeworkTitle").value=task.title;byId("homeworkSubject").value=task.subject;byId("homeworkDate").value=task.date;byId("homeworkPages").value=task.pages;byId("homeworkQuestions").value=task.questions;byId("homeworkCancel").hidden=false;byId("homeworkTitle").focus()});
-        remove.addEventListener("click",async()=>{if(!confirm("Remove this homework from the shared plan?"))return;const next=structuredClone(sharedData);next.homework=next.homework.filter(t=>t.id!==task.id);await saveShared(next)});
+        label.textContent=task.title+" · "+subjectNames[task.subject]+" · "+(task.type==="revise"?"Revise":"Homework")+" · "+formatSharedDate(task.date);edit.type=remove.type="button";edit.textContent="Edit";remove.textContent="Remove";
+        edit.addEventListener("click",()=>{editingHomework=task.id;byId("homeworkTitle").value=task.title;byId("homeworkType").value=task.type==="revise"?"revise":"homework";byId("homeworkSubject").value=task.subject;byId("homeworkDate").value=task.date;byId("homeworkPages").value=task.pages;byId("homeworkQuestions").value=task.questions;byId("homeworkCancel").hidden=false;byId("homeworkTitle").focus()});
+        remove.addEventListener("click",async()=>{if(!confirm("Remove this task from the shared plan?"))return;const next=structuredClone(sharedData);next.homework=next.homework.filter(t=>t.id!==task.id);await saveShared(next)});
         row.append(label,edit,remove);host.append(row)}
     }
     async function loadShared(){
@@ -725,7 +725,6 @@
       sharedVersion=data.updated_at;sharedData=normaliseShared(data.data);applySharedData();setStatus(isOwner?"Signed in · shared plan loaded":"Shared plan loaded · progress is local");updateEditor();return true;
     }
     async function saveShared(next){
-      setStatus("Preview only: saving is disabled until the plan is ready.");return false;
       if(!isOwner||!sharedVersion){setStatus("Sign in and load the shared plan before saving.");return false}
       setStatus("Saving…");const updated=new Date().toISOString();
       const {data,error}=await ownerClient.from("study_plan_settings").update({data:next,updated_at:updated}).eq("id",true).eq("updated_at",sharedVersion).select("data,updated_at").maybeSingle();
@@ -761,9 +760,9 @@
     byId("deadlineSubject").addEventListener("change",updateEditor);
     byId("deadlineForm").addEventListener("submit",async e=>{e.preventDefault();const date=byId("deadlineDate").value;if(!validDate(date)){setStatus("Choose a valid date.");return}const next=structuredClone(sharedData);next.deadlines[byId("deadlineSubject").value]=date;await saveShared(next)});
     byId("homeworkCancel").addEventListener("click",cancelHomeworkEdit);
-    byId("homeworkForm").addEventListener("submit",async e=>{e.preventDefault();const title=byId("homeworkTitle").value.trim(),subject=byId("homeworkSubject").value,date=byId("homeworkDate").value,pages=byId("homeworkPages").value.trim(),questions=byId("homeworkQuestions").value.trim();
-      if(!title||!Object.hasOwn(DEFAULT_DEADLINES,subject)||(date&&!validDate(date))){setStatus("Check the homework details.");return}
-      const next=structuredClone(sharedData),id=editingHomework||"hw-"+crypto.randomUUID(),task={id,title,subject,date,pages,questions};
+    byId("homeworkForm").addEventListener("submit",async e=>{e.preventDefault();const title=byId("homeworkTitle").value.trim(),subject=byId("homeworkSubject").value,type=byId("homeworkType").value,date=byId("homeworkDate").value,pages=byId("homeworkPages").value.trim(),questions=byId("homeworkQuestions").value.trim();
+      if(!title||!Object.hasOwn(DEFAULT_DEADLINES,subject)||!["homework","revise"].includes(type)||(date&&!validDate(date))){setStatus("Check the task details.");return}
+      const next=structuredClone(sharedData),id=editingHomework||"hw-"+crypto.randomUUID(),task={id,title,subject,type,date,pages,questions};
       const index=next.homework.findIndex(t=>t.id===id);if(index<0)next.homework.push(task);else next.homework[index]=task;
       if(await saveShared(next))cancelHomeworkEdit()});
     async function startSharedPlan(){
