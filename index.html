@@ -356,7 +356,7 @@
 .sp .pring::after{content:"";position:absolute;left:50%;bottom:calc(100% + 10px);width:2px;height:400px;background:var(--gold);translate:-50% 0}
 .sp .ring-text small{color:#f3e3c8}
  .snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
- .sleigh{position:fixed;left:0;top:clamp(70px,14vh,140px);width:clamp(200px,30vw,340px);height:auto;pointer-events:none;z-index:5;opacity:0;filter:brightness(0) drop-shadow(0 1px 0 rgba(255,255,255,.5));animation:sleigh-fly 26s linear 3s infinite;will-change:transform}
+ .sleigh{position:fixed;left:0;top:clamp(70px,14vh,140px);width:clamp(200px,30vw,340px);height:auto;pointer-events:none;z-index:5;opacity:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));animation:sleigh-fly 26s linear 3s infinite;will-change:transform}
  body.dark .sleigh{filter:drop-shadow(0 0 6px rgba(212,175,55,.65))}
  @keyframes sleigh-fly{0%{transform:translate(-110%,40px) rotate(-4deg);opacity:0}2%{opacity:.75}20%{transform:translate(calc(50vw - 50%),-10px) rotate(-1deg)}38%{opacity:.75}40%{transform:translate(110vw,-60px) rotate(-5deg);opacity:0}100%{transform:translate(110vw,-60px);opacity:0}}
 @media(max-width:700px){.xmas-bar{font-size:13px;gap:8px;padding-left:12px;padding-right:12px}.sp .hero{padding-top:34px}}
@@ -391,6 +391,15 @@ body.sp{min-height:100vh;background:linear-gradient(180deg,var(--bg) 0,var(--bg)
 .winter-scene .t5{left:88%;width:40px;height:70px;bottom:36px}
 @media(max-width:700px){.sp .days .day::before{left:17px}.winter-scene{margin:16px -12px 0;height:120px}}
 @media(prefers-reduced-motion:reduce){.snow,.sleigh{display:none}.xmas-bar::before,.xmas-bar::after,.sp .strip .chip.today{animation:none}}
+
+/* Match the upper section to the dark blue-grey study cards. */
+.sp .hero {
+  background: radial-gradient(rgba(212,175,55,.16) 1px, transparent 1.6px) 0 0/26px 26px, #1c2229;
+}
+body.sp.dark {
+  background: linear-gradient(180deg, #131b27, #131b27 700px, color-mix(in srgb, var(--frost) 55%, #131b27) 45%, var(--frost) 100%);
+}
+.sp.dark .next, .sp.dark .due { background: #1c2229; }
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -398,8 +407,7 @@ body.sp{min-height:100vh;background:linear-gradient(180deg,var(--bg) 0,var(--bg)
 </head>
 <body class="sp">
   <canvas class="snow" id="snow" aria-hidden="true"></canvas>
-<img class="sleigh" src="./sleigh.png" alt="" aria-hidden="true" width="560" height="150" decoding="async">
-  <div class="xmas-bar" role="note" aria-label="Seasonal greeting"><span class="xmas-star" aria-hidden="true">✦</span><span>Merry Christmas! Wishing you a restful break and happy studying.</span><span class="xmas-star" aria-hidden="true">✦</span></div>
+<div class="xmas-bar" role="note" aria-label="Seasonal greeting"><span class="xmas-star" aria-hidden="true">✦</span><span>Merry Christmas! Wishing you a restful break and happy studying.</span><span class="xmas-star" aria-hidden="true">✦</span></div>
   <div class="app">
     <header class="topbar">
       <button class="brand" id="ownerEntryTrigger" type="button"><span class="brand-mark" aria-hidden="true">✦</span>Study Plan</button>
