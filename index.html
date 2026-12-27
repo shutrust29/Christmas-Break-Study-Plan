@@ -301,7 +301,7 @@
     </section>
     <section class="flexible-section" id="englishSection" aria-labelledby="englishHeading" hidden>
       <article class="day">
-        <div class="day-head"><div><h2 id="englishHeading">English</h2><div class="tags"><span class="tag english">English</span><span class="tag deadline">Any day</span></div></div><span class="flexible-deadline">Due Tuesday · no time set</span></div>
+        <div class="day-head"><div><h2 id="englishHeading">English</h2><div class="tags"><span class="tag english">English</span><span class="tag deadline">Any day</span></div></div><span class="flexible-deadline">Due Tuesday 12 Jan · no time set</span></div>
         <div id="englishTasks"></div>
       </article>
     </section>
@@ -365,7 +365,7 @@
       ["chem-flex-p4-2019","chemistry","Chemistry · Paper 4 · 2019","PAST PAPER","Chemistry Past Paper 4 — 2019","Paper 4 · 2019","Complete any day before the deadline."],
       ["chem-flex-p4-2020","chemistry","Chemistry · Paper 4 · 2020","PAST PAPER","Chemistry Past Paper 4 — 2020","Paper 4 · 2020","Complete any day before the deadline."]
     ];
-    const englishTask=["english-theme-2","english","English · Theme 2","STUDY","Prepare and study ALL of theme 2 questions in the notes","Notes","Due Tuesday · no time set"];
+    const englishTask=["english-theme-2","english","English · Theme 2","STUDY","Prepare and study ALL of theme 2 questions in the notes","Notes","Due Tuesday 12 Jan · no time set"];
     const paperExams={
   "chem-flex-p2-2018": [
     { name: "March 2018 · Variant 22", questions: "Q1, 2, 3, 4, 5, 6, 9, 14, 17, 19, 20, 21, 22, 23, 24, 26, 35" },
@@ -559,7 +559,7 @@
         ["physics","Physics","Upload all assignments by <b>Sat 9 Jan · 10:00 pm</b>","2027-01-09","day-2027-01-09"],
         ["chemistry","Chemistry","Finish all homework by <b>Sat 9 Jan</b>",flexibleDueDate,"flexibleSection"],
         ["biology","Biology","Finish all Biology work by <b>Mon 11 Jan</b> · no time set","2027-01-11","day-2027-01-11"],
-        ["english","English","Prepare and study theme 2 questions by <b>Tuesday</b> · no time set",null,"englishSection"]
+        ["english","English","Prepare and study theme 2 questions by <b>Tue 12 Jan</b> · no time set","2027-01-12","englishSection"]
       ];
       const host=document.getElementById("dueGroup");
       host.innerHTML=cards.map(([subject,title,text,date],i)=>{
@@ -600,7 +600,7 @@
       const section=document.getElementById("englishSection"),host=document.getElementById("englishTasks"),done=!!completed[englishTask[0]];
       const matchesSubject=filter==="all"||filter==="english"||filter==="incomplete"||filter==="completed";
       const matchesStatus=(filter!=="incomplete"||!done)&&(filter!=="completed"||done);
-      const matchesSearch=!query||[...englishTask,"Tuesday"].join(" ").toLowerCase().includes(query);
+      const matchesSearch=!query||[...englishTask,"Tuesday 12 January 2027"].join(" ").toLowerCase().includes(query);
       section.hidden=!(matchesSubject&&matchesStatus&&matchesSearch);
       host.innerHTML="";
       if(!section.hidden){
