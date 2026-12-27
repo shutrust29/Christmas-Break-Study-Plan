@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>Christmas Break Study Plan</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..800&display=swap">
@@ -108,7 +109,7 @@
 .sp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sp .app{max-width:1040px}
 .sp header.topbar{align-items:center;margin-bottom:14px}
-.sp .brand{display:inline-flex;align-items:center;gap:8px;font:700 18px var(--display);letter-spacing:-.01em}
+.sp .brand{display:inline-flex;align-items:center;gap:8px;font:700 18px var(--display);letter-spacing:-.01em;background:transparent;border:0;padding:0;color:inherit;cursor:pointer}
 .sp .brand-mark{display:grid;place-content:center;width:32px;height:32px;border-radius:10px;background:var(--pop);color:#1c1915;font-size:15px}
 .sp .icon-btn,.sp .action-btn{height:40px;background:var(--card);border-color:var(--line);color:var(--text)}
 .sp .install-btn{background:var(--pop)!important;border-color:var(--pop)!important;color:#1c1915!important}
@@ -264,6 +265,11 @@
 .sp .either-hint{font-size:12px;font-weight:700;color:var(--pop-ink);margin-top:7px}
 .sp .bottom-nav .biology-icon,.sp .bottom-nav .english-icon{width:19px;height:19px;display:block}
 @media(max-width:700px){.sp .bottom-nav button{flex:1;min-width:0;padding:0 1px;font-size:9px;letter-spacing:-.2px}}
+
+    .sp .editor-panel,.sp .shared-homework{margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text)}
+    .sp .editor-panel h2,.sp .shared-homework h2{font-size:17px;margin:0 0 8px}.sp .editor-panel p{font-size:13px;color:var(--muted)}
+    .sp .edit-row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:10px 0}.sp .edit-row label{display:grid;gap:4px;flex:1 1 150px;font-size:12px;font-weight:700}.sp .edit-row input,.sp .edit-row select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
+    .sp .editor-panel button{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--card);color:var(--text);font-weight:700;cursor:pointer}.sp .editor-panel .primary{background:#df6327;color:white;border-color:#df6327}.sp .shared-homework .task{background:var(--card)}.sp .edit-list-item{padding:8px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sp .edit-list-item span{flex:1;min-width:120px}.sp [hidden]{display:none!important}
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -272,7 +278,7 @@
 <body class="sp">
   <div class="app">
     <header class="topbar">
-      <span class="brand"><span class="brand-mark" aria-hidden="true">✦</span>Study Plan</span>
+      <button class="brand" id="ownerEntryTrigger" type="button"><span class="brand-mark" aria-hidden="true">✦</span>Study Plan</button>
       <div class="header-actions"><button class="action-btn install-btn" id="installBtn">Install app</button><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☾</button><button class="action-btn" id="resetBtn">Reset</button></div>
     </header>
     <section class="hero">
@@ -284,6 +290,14 @@
         <div class="sbar chemistry"><span>Chemistry</span><div class="bar"><div class="fill" id="chemBar"></div></div><strong id="chemCount">0/20</strong></div>
         <div class="sbar biology"><span>Biology</span><div class="bar"><div class="fill" id="bioBar"></div></div><strong id="bioCount">0/8</strong></div>
         <div class="sbar english"><span>English</span><div class="bar"><div class="fill" id="englishBar"></div></div><strong id="englishCount">0/1</strong></div>
+      </div>
+    </section>
+    <section class="editor-panel" id="editorPanel" aria-label="Plan editing" hidden>
+      <div class="edit-row"><button id="ownerOpen" type="button">Sign in with email</button><button id="ownerPasskeySignIn" type="button">Sign in with passkey</button><button id="ownerPasskeyRegister" type="button" hidden>Set up passkey</button><button id="ownerSignOut" type="button" hidden>Sign out</button><span id="syncStatus" role="status">Preview only · loading shared plan…</span></div>
+      <form id="ownerLogin" hidden><div class="edit-row"><label>Email<input id="ownerEmail" type="email" autocomplete="username" required></label><label>Password<input id="ownerPassword" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Sign in</button></div></form>
+      <div id="ownerTools" hidden><h2>Manage study plan</h2><p>Preview only: saving is disabled. When enabled, plan changes are visible to everyone; checkmarks stay on this device.</p>
+        <form id="deadlineForm"><div class="edit-row"><label>Subject deadline<select id="deadlineSubject"><option value="math">Math</option><option value="physics">Physics</option><option value="chemistry">Chemistry</option><option value="biology">Biology</option><option value="english">English</option></select></label><label>New date<input id="deadlineDate" type="date" required></label><button class="primary" type="submit">Save deadline</button></div><p>Changing a subject deadline removes its previous deadline time.</p></form>
+        <form id="homeworkForm"><h2>Add or edit homework</h2><div class="edit-row"><label>Homework<input id="homeworkTitle" maxlength="240" required></label><label>Subject<select id="homeworkSubject"><option value="math">Math</option><option value="physics">Physics</option><option value="chemistry">Chemistry</option><option value="biology">Biology</option><option value="english">English</option></select></label><label>Deadline (optional)<input id="homeworkDate" type="date"></label><label>Pages (optional)<input id="homeworkPages" maxlength="240" placeholder="e.g. 1H: 58-59"></label><label>Questions (optional)<input id="homeworkQuestions" maxlength="240" placeholder="e.g. All except Q3, 7"></label><button class="primary" type="submit">Save homework</button><button id="homeworkCancel" type="button" hidden>Cancel edit</button></div></form><div id="ownerHomeworkList"></div>
       </div>
     </section>
     <nav class="strip" id="strip" aria-label="Jump to a day"></nav>
@@ -305,6 +319,7 @@
         <div id="englishTasks"></div>
       </article>
     </section>
+    <section class="shared-homework" id="sharedHomework" hidden><h2>Additional homework</h2><div id="sharedHomeworkItems"></div></section>
     <main class="days" id="days"></main>
     <div class="empty" id="empty">No matching tasks found</div>
     <p class="footer">Progress is saved automatically on this device.</p>
@@ -356,7 +371,7 @@
     }));
     plan.find(day=>day.id==="2026-12-29").tasks.push(["bio-paper-1","biology","Biology · Paper 2","SOLVE","Classified Paper 2","Enzymes, nutrition and nutrients, digestive system",""]);
     plan.find(day=>day.id==="2027-01-01").tasks.push(["bio-paper-2","biology","Biology · Paper 2","SOLVE","Classified Paper 2","Cell structure, diffusion, osmosis, active transport and plant nutrition",""]);
-    const flexibleDueDate="2027-01-09";
+    let flexibleDueDate="2027-01-09";
     const flexibleTasks=[
       ["chem-flex-p2-2018","chemistry","Chemistry · Paper 2 · 2018","PAST PAPER","Chemistry Past Paper 2 — 2018","Paper 2 · 2018","Complete any day before the deadline."],
       ["chem-flex-p2-2019","chemistry","Chemistry · Paper 2 · 2019","PAST PAPER","Chemistry Past Paper 2 — 2019","Paper 2 · 2019","Complete any day before the deadline."],
@@ -466,6 +481,7 @@
       plan.forEach(day=>day.tasks.forEach(task=>{if(seen.has(task[0]))return;seen.add(task[0]);totals[task[1]]++;if(completed[task[0]])done[task[1]]++}));
       flexibleTasks.forEach(task=>{totals[task[1]]++;if(completed[task[0]])done[task[1]]++});
       if(!seen.has(englishTask[0])){totals.english++;if(completed[englishTask[0]])done.english++;}
+      for(const task of sharedData.homework){if(Object.hasOwn(totals,task.subject)){totals[task.subject]++;if(completed[task.id])done[task.subject]++}}
       const total=Object.values(totals).reduce((a,b)=>a+b,0),finished=Object.values(done).reduce((a,b)=>a+b,0),pct=(n,d)=>d?Math.round(n*100/d):0,overall=pct(finished,total);
       const ringLength=2*Math.PI*52;
       overallPercent.textContent=overall+"%";overallCount.textContent=finished+" of "+total+" tasks";ring.setAttribute("aria-label","Overall progress "+overall+"%");ringFill.style.strokeDasharray=ringLength;ringFill.style.strokeDashoffset=ringLength*(1-overall/100);
@@ -534,6 +550,7 @@
       renderDue(today,stats);
       renderFlexible();
       renderEnglish();
+      renderSharedHomework();
     }
     function renderNext(today){
       const box=document.getElementById("nextBox"),overdue=[],todays=[];let upcoming=null;
@@ -561,6 +578,7 @@
         ["biology","Biology","Finish all Biology work by <b>Tue 12 Jan</b> · no time set","2027-01-12","day-2027-01-12"],
         ["english","English","Prepare and study theme 2 questions by <b>Sat 9 Jan</b> · no time set","2027-01-09","day-2027-01-09"]
       ];
+      for(const card of cards){const date=sharedData.deadlines[card[0]];if(validDate(date)){card[2]=`Deadline: <b>${escapeHtml(formatSharedDate(date))}</b> · no time set`;card[3]=date;card[4]="day-"+date;}}
       const host=document.getElementById("dueGroup");
       host.innerHTML=cards.map(([subject,title,text,date],i)=>{
         const left=date?daysLeft(date,today):null,finished=stats.done[subject]===stats.totals[subject];
@@ -600,7 +618,7 @@
       const section=document.getElementById("englishSection"),host=document.getElementById("englishTasks"),done=!!completed[englishTask[0]];
       const matchesSubject=filter==="all"||filter==="english"||filter==="incomplete"||filter==="completed";
       const matchesStatus=(filter!=="incomplete"||!done)&&(filter!=="completed"||done);
-      const matchesSearch=!query||[...englishTask,"Saturday 9 January 2027"].join(" ").toLowerCase().includes(query);
+      const matchesSearch=!query||[...englishTask,formatSharedDate(sharedData.deadlines.english||"2027-01-09")].join(" ").toLowerCase().includes(query);
       section.hidden=!(matchesSubject&&matchesStatus&&matchesSearch);
       host.innerHTML="";
       if(!section.hidden){
@@ -620,7 +638,141 @@
     navHome.addEventListener("click",()=>todayBtn.click());navMath.addEventListener("click",()=>setFilter("math"));navPhysics.addEventListener("click",()=>setFilter("physics"));navChemistry.addEventListener("click",()=>setFilter("chemistry"));navBiology.addEventListener("click",()=>setFilter("biology"));navEnglish.addEventListener("click",()=>setFilter("english"));navReset.addEventListener("click",()=>resetModal.classList.add("open"));
     let deferredInstall=null;const installModal=document.getElementById("installModal"),installInstructions=document.getElementById("installInstructions");window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e});window.addEventListener("appinstalled",()=>{installBtn.textContent="Installed"});installBtn.addEventListener("click",async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;return}if(location.protocol === "file:"){installInstructions.textContent="To install this app, first upload all the app files to a secure website (HTTPS), then open its web address on your phone.";installModal.classList.add("open");return}const ua=navigator.userAgent;const isApple=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);const isAndroid=/Android/i.test(ua);if(isApple){installInstructions.innerHTML='In <b>Safari</b>, tap the <b>Share</b> button, scroll down, then tap <b>Add to Home Screen</b> and choose <b>Add</b>. If this page is open in another app, open it in Safari first.'}else if(isAndroid){installInstructions.innerHTML='In <b>Chrome</b>, tap the <b>⋮</b> menu and choose <b>Install app</b> or <b>Add to Home screen</b>. Confirm by tapping <b>Install</b> or <b>Add</b>. If you do not see the option, open this link in Chrome and try again.'}else{installInstructions.innerHTML='In Chrome or Edge, open the browser menu and choose <b>Install app</b> or <b>Install this site as an app</b>.'}installModal.classList.add("open")});closeInstall.addEventListener("click",()=>installModal.classList.remove("open"));installModal.addEventListener("click",e=>{if(e.target===installModal)installModal.classList.remove("open")});
     resetBtn.addEventListener("click",()=>resetModal.classList.add("open"));cancelReset.addEventListener("click",()=>resetModal.classList.remove("open"));confirmReset.addEventListener("click",()=>{completed={};save();resetModal.classList.remove("open");render()});resetModal.addEventListener("click",e=>{if(e.target===resetModal)e.target.classList.remove("open")});
+    // Shared edits are public to read; Supabase row-level security controls writes.
+    const OWNER_ID="7e02fe9b-9e7f-4635-8cc2-101b8f201b87";
+    const BASE_PLAN=JSON.parse(JSON.stringify(plan));
+    const BASE_ENGLISH_NOTE=englishTask[6];
+    const DEFAULT_DEADLINES={math:"2027-01-08",physics:"2027-01-09",chemistry:"2027-01-09",biology:"2027-01-12",english:"2027-01-09"};
+    let sharedData={deadlines:{},homework:[]},sharedVersion=null,ownerClient=null,isOwner=false,editingHomework=null;
+    const byId=id=>document.getElementById(id);
+    // This only hides controls; access is enforced by Supabase, not by this parameter.
+    let ownerEntry=new URLSearchParams(location.search).get("edit")==="1";
+    byId("editorPanel").hidden=!ownerEntry;
+    let ownerTapCount=0,ownerTapTimer=null;
+    byId("ownerEntryTrigger").addEventListener("click",()=>{
+      if(ownerEntry||isOwner)return;
+      ownerTapCount++;
+      clearTimeout(ownerTapTimer);
+      ownerTapTimer=setTimeout(()=>{ownerTapCount=0},4000);
+      if(ownerTapCount>=5){
+        clearTimeout(ownerTapTimer);ownerTapCount=0;ownerEntry=true;
+        byId("editorPanel").hidden=false;
+        byId("ownerOpen").focus();
+        byId("editorPanel").scrollIntoView({behavior:"smooth",block:"center"});
+      }
+    });
+    function validDate(value){if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const d=new Date(value+"T12:00:00Z");return !Number.isNaN(d.valueOf())&&d.toISOString().slice(0,10)===value}
+    function formatSharedDate(date){return validDate(date)?new Date(date+"T12:00:00Z").toLocaleDateString("en-GB",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short",year:"numeric"}):"No deadline"}
+    function normaliseShared(data){
+      const input=data&&typeof data==="object"?data:{};
+      const deadlines={};for(const key of Object.keys(DEFAULT_DEADLINES))if(validDate(input.deadlines?.[key]))deadlines[key]=input.deadlines[key];
+      const homework=Array.isArray(input.homework)?input.homework.filter(t=>t&&typeof t.id==="string"&&/^hw-[a-zA-Z0-9-]+$/.test(t.id)&&typeof t.title==="string"&&t.title.trim()&&t.title.length<=240&&Object.hasOwn(DEFAULT_DEADLINES,t.subject)&&(!t.date||validDate(t.date))).map(t=>({id:t.id,title:t.title,subject:t.subject,date:t.date||"",pages:typeof t.pages==="string"?t.pages.slice(0,240):"",questions:typeof t.questions==="string"?t.questions.slice(0,240):""})):[];
+      return {deadlines,homework};
+    }
+    function applySharedData(){
+      plan.splice(0,plan.length,...JSON.parse(JSON.stringify(BASE_PLAN)));
+      flexibleDueDate=sharedData.deadlines.chemistry||DEFAULT_DEADLINES.chemistry;
+      byId("flexibleSection").querySelector(".flexible-deadline").textContent="Due "+formatSharedDate(flexibleDueDate)+" · no time set";
+      const engDate=sharedData.deadlines.english||DEFAULT_DEADLINES.english;
+      byId("englishSection").querySelector(".flexible-deadline").textContent="Due "+formatSharedDate(engDate)+" · no time set";
+      englishTask[6]=sharedData.deadlines.english?"Due "+formatSharedDate(engDate)+" · no time set":BASE_ENGLISH_NOTE;
+      const taskIds={math:"m-31",physics:"p-14",chemistry:"c-final-deadline",biology:"bio-final-deadline",english:"english-theme-2"};
+      for(const [subject,date] of Object.entries(sharedData.deadlines)){
+        let task=null;for(const day of plan){const i=day.tasks.findIndex(t=>t[0]===taskIds[subject]);if(i>=0){task=day.tasks.splice(i,1)[0];break}}
+        if(!task)continue;
+        if(subject!=="english")task[4]="Finish all "+subjectNames[subject]+" work by "+formatSharedDate(date);
+        task[3]="DEADLINE";task[5]="Due "+formatSharedDate(date);task[6]="No time set.";
+        let day=plan.find(d=>d.id===date);if(!day){day={id:date,date:formatSharedDate(date),deadline:true,tasks:[]};plan.push(day)}day.deadline=true;day.tasks.push(task);
+      }
+      for(let i=plan.length-1;i>=0;i--)if(!plan[i].tasks.length)plan.splice(i,1);
+      plan.sort((a,b)=>a.id.localeCompare(b.id));
+      render();
+    }
+    function renderSharedHomework(){
+      const section=byId("sharedHomework"),host=byId("sharedHomeworkItems");host.replaceChildren();
+      const list=sharedData.homework.filter(t=>{
+        const done=!!completed[t.id];if(Object.hasOwn(DEFAULT_DEADLINES,filter)&&t.subject!==filter)return false;
+        if(filter==="incomplete"&&done||filter==="completed"&&!done)return false;
+        return !query||[t.title,t.subject,t.date,t.pages,t.questions,formatSharedDate(t.date)].join(" ").toLowerCase().includes(query);
+      });
+      section.hidden=!list.length;
+      for(const t of list){const row=document.createElement("label");row.className="task s-"+t.subject+(completed[t.id]?" done":"");
+        const box=document.createElement("input");box.type="checkbox";box.className="check "+t.subject;box.checked=!!completed[t.id];box.setAttribute("aria-label","Mark "+t.title+" as done");
+        box.addEventListener("change",()=>{if(box.checked)completed[t.id]=true;else delete completed[t.id];save();render()});
+        const text=document.createElement("div"),badge=document.createElement("div"),title=document.createElement("div"),meta=document.createElement("div");
+        badge.className="badge "+t.subject;badge.textContent=subjectNames[t.subject]+" · Homework";title.className="task-title";title.textContent=t.title;meta.className="meta";meta.textContent=t.date?"Due "+formatSharedDate(t.date)+" · no time set":"No deadline";
+        if(t.pages){const page=document.createElement("span");page.className="ref";page.textContent="📄 "+t.pages;meta.append(page)}
+        if(t.questions){const questions=document.createElement("span");questions.className="ref";questions.textContent="📄 "+t.questions;meta.append(questions)}
+        text.append(badge,title,meta);row.append(box,text);host.append(row)}
+      if(list.length)empty.style.display="none";
+    }
+    function setStatus(message){byId("syncStatus").textContent=message}
+    function updateEditor(){
+      byId("editorPanel").hidden=!ownerEntry&&!isOwner;
+      byId("ownerTools").hidden=!isOwner||!sharedVersion;byId("ownerSignOut").hidden=!isOwner;byId("ownerOpen").hidden=isOwner;byId("ownerPasskeySignIn").hidden=isOwner;byId("ownerPasskeyRegister").hidden=!isOwner;
+      const subject=byId("deadlineSubject").value;byId("deadlineDate").value=sharedData.deadlines[subject]||DEFAULT_DEADLINES[subject];
+      const host=byId("ownerHomeworkList");host.replaceChildren();
+      for(const task of sharedData.homework){const row=document.createElement("div"),label=document.createElement("span"),edit=document.createElement("button"),remove=document.createElement("button");row.className="edit-list-item";
+        label.textContent=task.title+" · "+subjectNames[task.subject]+" · "+formatSharedDate(task.date);edit.type=remove.type="button";edit.textContent="Edit";remove.textContent="Remove";
+        edit.addEventListener("click",()=>{editingHomework=task.id;byId("homeworkTitle").value=task.title;byId("homeworkSubject").value=task.subject;byId("homeworkDate").value=task.date;byId("homeworkPages").value=task.pages;byId("homeworkQuestions").value=task.questions;byId("homeworkCancel").hidden=false;byId("homeworkTitle").focus()});
+        remove.addEventListener("click",async()=>{if(!confirm("Remove this homework from the shared plan?"))return;const next=structuredClone(sharedData);next.homework=next.homework.filter(t=>t.id!==task.id);await saveShared(next)});
+        row.append(label,edit,remove);host.append(row)}
+    }
+    async function loadShared(){
+      if(!ownerClient){setStatus("Shared plan unavailable. Please check your connection.");return false}
+      const {data,error}=await ownerClient.from("study_plan_settings").select("data,updated_at").eq("id",true).maybeSingle();
+      if(error||!data){sharedVersion=null;setStatus("Shared plan not available. Check setup and reload.");updateEditor();return false}
+      sharedVersion=data.updated_at;sharedData=normaliseShared(data.data);applySharedData();setStatus(isOwner?"Signed in · shared plan loaded":"Shared plan loaded · progress is local");updateEditor();return true;
+    }
+    async function saveShared(next){
+      setStatus("Preview only: saving is disabled until the plan is ready.");return false;
+      if(!isOwner||!sharedVersion){setStatus("Sign in and load the shared plan before saving.");return false}
+      setStatus("Saving…");const updated=new Date().toISOString();
+      const {data,error}=await ownerClient.from("study_plan_settings").update({data:next,updated_at:updated}).eq("id",true).eq("updated_at",sharedVersion).select("data,updated_at").maybeSingle();
+      if(error){setStatus("Could not save. Your changes were not published.");return false}
+      if(!data){setStatus("The plan changed elsewhere. Reload before trying again.");return false}
+      sharedData=normaliseShared(data.data);sharedVersion=data.updated_at;applySharedData();updateEditor();setStatus("Saved · everyone can now see this change");return true;
+    }
+    function cancelHomeworkEdit(){editingHomework=null;byId("homeworkForm").reset();byId("homeworkCancel").hidden=true}
+    byId("ownerOpen").addEventListener("click",()=>{byId("ownerLogin").hidden=!byId("ownerLogin").hidden});
+    function canUsePasskey(){
+      if(!ownerClient){setStatus("Sign-in is unavailable. Check your connection.");return false}
+      if(!window.isSecureContext||!window.PublicKeyCredential){setStatus("Passkeys need a supported browser and a secure website, not a downloaded file.");return false}
+      if(location.origin!=="https://shutrust29.github.io"){setStatus("Open the study plan on its GitHub Pages address to use a passkey.");return false}
+      return true;
+    }
+    byId("ownerPasskeyRegister").addEventListener("click",async()=>{
+      if(!isOwner||!canUsePasskey())return;
+      try{const {error}=await ownerClient.auth.registerPasskey();if(error){setStatus("Could not set up passkey. Check Supabase passkey settings and try again.");return}setStatus("Passkey registered on this account.")}
+      catch(error){setStatus("Passkey setup was cancelled or unavailable. Try again.")}
+    });
+    byId("ownerPasskeySignIn").addEventListener("click",async()=>{
+      if(!canUsePasskey())return;
+      try{const {data,error}=await ownerClient.auth.signInWithPasskey();
+        if(error||!data?.user||data.user.id!==OWNER_ID){if(data?.user)await ownerClient.auth.signOut();isOwner=false;setStatus("Passkey sign-in failed or this account cannot edit the plan.");updateEditor();return}
+        isOwner=true;byId("ownerLogin").hidden=true;await loadShared();
+      }catch(error){setStatus("Passkey sign-in was cancelled or unavailable. Try again.")}
+    });
+    byId("ownerSignOut").addEventListener("click",async()=>{if(ownerClient)await ownerClient.auth.signOut();isOwner=false;byId("ownerPassword").value="";updateEditor();setStatus("Signed out")});
+    byId("ownerLogin").addEventListener("submit",async e=>{e.preventDefault();if(!ownerClient){setStatus("Sign-in is unavailable. Check your connection.");return}
+      const {data,error}=await ownerClient.auth.signInWithPassword({email:byId("ownerEmail").value.trim(),password:byId("ownerPassword").value});byId("ownerPassword").value="";
+      if(error||!data.user||data.user.id!==OWNER_ID){if(data?.user)await ownerClient.auth.signOut();isOwner=false;setStatus("Sign-in failed or this account cannot edit the plan.");updateEditor();return}
+      isOwner=true;byId("ownerLogin").hidden=true;await loadShared()});
+    byId("deadlineSubject").addEventListener("change",updateEditor);
+    byId("deadlineForm").addEventListener("submit",async e=>{e.preventDefault();const date=byId("deadlineDate").value;if(!validDate(date)){setStatus("Choose a valid date.");return}const next=structuredClone(sharedData);next.deadlines[byId("deadlineSubject").value]=date;await saveShared(next)});
+    byId("homeworkCancel").addEventListener("click",cancelHomeworkEdit);
+    byId("homeworkForm").addEventListener("submit",async e=>{e.preventDefault();const title=byId("homeworkTitle").value.trim(),subject=byId("homeworkSubject").value,date=byId("homeworkDate").value,pages=byId("homeworkPages").value.trim(),questions=byId("homeworkQuestions").value.trim();
+      if(!title||!Object.hasOwn(DEFAULT_DEADLINES,subject)||(date&&!validDate(date))){setStatus("Check the homework details.");return}
+      const next=structuredClone(sharedData),id=editingHomework||"hw-"+crypto.randomUUID(),task={id,title,subject,date,pages,questions};
+      const index=next.homework.findIndex(t=>t.id===id);if(index<0)next.homework.push(task);else next.homework[index]=task;
+      if(await saveShared(next))cancelHomeworkEdit()});
+    async function startSharedPlan(){
+      if(!window.supabase?.createClient){setStatus("Shared plan unavailable. Check your connection.");return}
+      ownerClient=window.supabase.createClient("https://cptzjhziiarrosbyaruu.supabase.co","sb_publishable_uv0mpI2drVgsrv8_laDKEg_VZtV2phe",{auth:{experimental:{passkey:true}}});
+      const {data}=await ownerClient.auth.getUser();isOwner=data?.user?.id===OWNER_ID;await loadShared();
+    }
     render();
+    startSharedPlan().catch(()=>{sharedVersion=null;updateEditor();setStatus("Shared plan unavailable. Check your connection and reload.")});
     if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register(new URL("sw.js",document.baseURI)).catch(()=>{});
   </script>
 </body>
