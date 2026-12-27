@@ -276,7 +276,7 @@
       <div class="header-actions"><button class="action-btn install-btn" id="installBtn">Install app</button><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☾</button><button class="action-btn" id="resetBtn">Reset</button></div>
     </header>
     <section class="hero">
-      <div class="hero-main"><span class="hero-kicker">22 Dec 2026 – 11 Jan 2027</span><h1 class="title">Christmas Break Study Plan</h1><p class="subtitle">Mathematics, Physics, Chemistry, Biology &amp; English</p></div>
+      <div class="hero-main"><span class="hero-kicker">22 Dec 2026 – 12 Jan 2027</span><h1 class="title">Christmas Break Study Plan</h1><p class="subtitle">Mathematics, Physics, Chemistry, Biology &amp; English</p></div>
       <div class="pring" id="ring" role="img" aria-label="Overall progress 0%"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="52"></circle><circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"></circle></svg><div class="ring-text"><strong id="overallPercent">0%</strong><small id="overallCount">0 of 65 tasks</small></div></div>
       <div class="subject-bars">
         <div class="sbar math"><span>Mathematics</span><div class="bar"><div class="fill" id="mathBar"></div></div><strong id="mathCount">0/31</strong></div>
@@ -334,7 +334,8 @@
       {id:"2027-01-07",date:"Thu 7 Jan 2027",tasks:[["m-29","math","Math · Day 16 · Ch 5: Geometry","","3D trigonometry","1H: 251-255",""],["m-30","math","Math · Day 16 · Ch 5: Geometry","","Similarity and symmetry","2H: 248-255",""],["p-13","physics","Physics · Day 8 of 8","REVISE","Everything covered in Chapter 4","Chapter 4 notes",""]]},
       {id:"2027-01-08",date:"Fri 8 Jan 2027",deadline:true,tasks:[["m-31","math","Mathematics · Final Deadline","UPLOAD DEADLINE","Upload all Mathematics assignments to the website by 11:59 pm at the latest","Due 11:59 pm","Final submission deadline for the Christmas Break Mathematics plan."]]},
       {id:"2027-01-09",date:"Sat 9 Jan 2027",deadline:true,tasks:[["p-14","physics","Physics · Final Deadline","UPLOAD DEADLINE","Upload all Physics assignments to the website by 10:00 pm at the latest","Due 10:00 pm","Final submission deadline for the Christmas Break Physics plan."],["c-final-deadline","chemistry","Chemistry · Final Deadline","DEADLINE","Finish all Chemistry homework by Saturday 9 January","Due Sat 9 Jan","No time set."]]},
-      {id:"2027-01-11",date:"Mon 11 Jan 2027",deadline:true,tasks:[["bio-final-deadline","biology","Biology · Final Deadline","DEADLINE","Finish all Biology work by Monday 11 January","Due Mon 11 Jan","No time set."]]}
+      {id:"2027-01-11",date:"Mon 11 Jan 2027",deadline:true,tasks:[["bio-final-deadline","biology","Biology · Final Deadline","DEADLINE","Finish all Biology work by Monday 11 January","Due Mon 11 Jan","No time set."]]},
+      {id:"2027-01-12",date:"Tue 12 Jan 2027",deadline:true,tasks:[["english-theme-2","english","English · Final Deadline","DEADLINE","Prepare and study ALL of theme 2 questions in the notes","Due Tue 12 Jan","No time set."]]}
     ];
     // Each pair shares the same task ID, so completing it on either day
     // updates the other day as well without changing existing saved progress.
@@ -465,7 +466,7 @@
       const totals={math:0,physics:0,chemistry:0,biology:0,english:0},done={math:0,physics:0,chemistry:0,biology:0,english:0},seen=new Set();
       plan.forEach(day=>day.tasks.forEach(task=>{if(seen.has(task[0]))return;seen.add(task[0]);totals[task[1]]++;if(completed[task[0]])done[task[1]]++}));
       flexibleTasks.forEach(task=>{totals[task[1]]++;if(completed[task[0]])done[task[1]]++});
-      totals.english++;if(completed[englishTask[0]])done.english++;
+      if(!seen.has(englishTask[0])){totals.english++;if(completed[englishTask[0]])done.english++;}
       const total=Object.values(totals).reduce((a,b)=>a+b,0),finished=Object.values(done).reduce((a,b)=>a+b,0),pct=(n,d)=>d?Math.round(n*100/d):0,overall=pct(finished,total);
       const ringLength=2*Math.PI*52;
       overallPercent.textContent=overall+"%";overallCount.textContent=finished+" of "+total+" tasks";ring.setAttribute("aria-label","Overall progress "+overall+"%");ringFill.style.strokeDasharray=ringLength;ringFill.style.strokeDashoffset=ringLength*(1-overall/100);
@@ -559,7 +560,7 @@
         ["physics","Physics","Upload all assignments by <b>Sat 9 Jan · 10:00 pm</b>","2027-01-09","day-2027-01-09"],
         ["chemistry","Chemistry","Finish all homework by <b>Sat 9 Jan</b>",flexibleDueDate,"flexibleSection"],
         ["biology","Biology","Finish all Biology work by <b>Mon 11 Jan</b> · no time set","2027-01-11","day-2027-01-11"],
-        ["english","English","Prepare and study theme 2 questions by <b>Tue 12 Jan</b> · no time set","2027-01-12","englishSection"]
+        ["english","English","Prepare and study theme 2 questions by <b>Tue 12 Jan</b> · no time set","2027-01-12","day-2027-01-12"]
       ];
       const host=document.getElementById("dueGroup");
       host.innerHTML=cards.map(([subject,title,text,date],i)=>{
