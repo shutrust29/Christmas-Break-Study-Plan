@@ -400,6 +400,22 @@ body.sp.dark {
   background: linear-gradient(180deg, #131b27, #131b27 700px, color-mix(in srgb, var(--frost) 55%, #131b27) 45%, var(--frost) 100%);
 }
 .sp.dark .next, .sp.dark .due { background: #1c2229; }
+
+
+/* Keep the mobile content in its own scrolling area above the bottom navigation. */
+@media (max-width: 700px) {
+  body { padding-bottom: 0; overflow: hidden; }
+  .mobile-scroll {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: calc(70px + max(10px, env(safe-area-inset-bottom)));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -407,6 +423,7 @@ body.sp.dark {
 </head>
 <body class="sp">
   <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+<div class="mobile-scroll">
 <div class="xmas-bar" role="note" aria-label="Seasonal greeting"><span class="xmas-star" aria-hidden="true">✦</span><span>Merry Christmas! Wishing you a restful break and happy studying.</span><span class="xmas-star" aria-hidden="true">✦</span></div>
   <div class="app">
     <header class="topbar">
@@ -457,6 +474,7 @@ body.sp.dark {
     <p class="footer">Progress is saved automatically on this device.</p>
     <div class="winter-scene" aria-hidden="true"><span class="tree t1"></span><span class="tree t2"></span><span class="tree t3"></span><span class="tree t4"></span><span class="tree t5"></span></div>
   </div>
+  </div><!-- mobile-scroll -->
   <div class="modal-backdrop" id="resetModal"><div class="modal"><h3>Reset all progress?</h3><p>This cannot be undone.</p><div class="modal-actions"><button class="cancel" id="cancelReset">Cancel</button><button class="confirm" id="confirmReset">Reset</button></div></div></div>
   <div class="modal-backdrop" id="calendarModal" role="dialog" aria-modal="true" aria-labelledby="calendarTitle"><div class="modal"><h3 id="calendarTitle">Calendar file downloaded</h3><p>Open the downloaded <b>.ics</b> file and import it into Google Calendar or Samsung Calendar. Google Calendar on the web: open <b>Settings → Import &amp; export</b> and choose the file.</p><div class="modal-actions"><button class="cancel" id="closeCalendarModal">Close</button></div></div></div>
   <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle"><div class="modal install-modal"><h3 id="installTitle">Add Study Plan to your Home Screen</h3><p id="installInstructions"></p><div class="modal-actions"><button class="cancel" id="closeInstall">Close</button></div></div></div>
