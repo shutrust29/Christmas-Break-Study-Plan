@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1c1915">
+  <meta name="theme-color" content="#8B1E24">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>Christmas Break Study Plan</title>
@@ -270,12 +270,49 @@
     .sp .editor-panel h2,.sp .shared-homework h2{font-size:17px;margin:0 0 8px}.sp .editor-panel p{font-size:13px;color:var(--muted)}
     .sp .edit-row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:10px 0}.sp .edit-row label{display:grid;gap:4px;flex:1 1 150px;font-size:12px;font-weight:700}.sp .edit-row input,.sp .edit-row select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
     .sp .editor-panel button{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--card);color:var(--text);font-weight:700;cursor:pointer}.sp .editor-panel .primary{background:#df6327;color:white;border-color:#df6327}.sp .shared-homework .task{background:var(--card)}.sp .edit-list-item{padding:8px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sp .edit-list-item span{flex:1;min-width:120px}.sp [hidden]{display:none!important}
+/* Christmas theme: pine green primary, burgundy secondary, gold accents. */
+.sp{--pine:#165B33;--burgundy:#8B1E24;--gold:#D4AF37;--on-accent:#fffaf0;--pop:var(--pine);--pop-ink:#124a2a;--pop-soft:#e2efe6;--rose:var(--burgundy)}
+.sp.dark{--pop-ink:#8fd4a8;--pop-soft:#13301f;--rose:#f08a91}
+.sp.dark :focus-visible{outline-color:var(--gold)}
+.sp .brand-mark{background:var(--pine);color:var(--gold)}
+.sp .install-btn{background:var(--pine)!important;border-color:var(--pine)!important;color:var(--on-accent)!important}
+.sp .hero{background:radial-gradient(circle at 100% 0,rgba(139,30,36,.6),transparent 52%),#0f3a22;color:var(--on-accent)}
+.sp .hero .title{color:var(--on-accent)}
+.sp .hero-kicker{color:var(--gold)}
+.sp .hero .subtitle,.sp .ring-text small{color:#d5e3d9}
+.sp .ring-fill{stroke:var(--gold)}
+.sp .ring-track,.sp .sbar .bar{stroke:rgba(255,255,255,.16);background:rgba(255,255,255,.16)}
+.sp .chip.today,.sp .day.today .rail-num,.sp .today-label{background:var(--pine);border-color:var(--pine);color:var(--on-accent)}
+.sp .chip.today span{color:var(--on-accent)}
+.sp .day.today .day-card{border-color:var(--pine);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 40%,transparent),var(--shadow)}
+.sp.dark .day.today .day-card{border-color:var(--gold)}
+.sp .day.deadline .day-card{border-color:color-mix(in srgb,var(--burgundy) 45%,transparent)}
+.sp .chip.deadline{border-color:var(--rose)}
+.sp .badge.either-badge{background:var(--gold);color:#1c1915}
+.sp .task.either-day,.sp.dark .task.either-day{border-left-color:var(--gold)}
+.sp .editor-panel .primary{background:var(--burgundy);border-color:var(--burgundy);color:var(--on-accent)}
+.sp .confirm{background:var(--burgundy);color:var(--on-accent)}
+/* Biology keeps its own orange so subjects stay distinguishable from the new pine accent. */
+.sp .due.biology .due-top strong::before{background:#ff5b24}
+.sp .badge.biology{color:#b83a0c}.sp.dark .badge.biology{color:#ffb089}
+.sp .tag.biology{background:#ffe6d9;color:#b83a0c}.sp.dark .tag.biology{background:#3a2115;color:#ffb089}
+.sp .check.biology:checked{background:#ff5b24;border-color:#ff5b24}
+.sp .bottom-nav #navBiology.active{color:#b83a0c}.sp.dark .bottom-nav #navBiology.active{color:#ffb089}
+.xmas-bar{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:max(9px,env(safe-area-inset-top)) 16px 9px;background:var(--burgundy);color:var(--on-accent);border-bottom:2px solid var(--gold);font-size:14px;font-weight:700;line-height:1.4;text-align:center;text-wrap:balance}
+.xmas-bar .xmas-star{color:var(--gold);flex:none}
+.xmas-bar + .app{padding-top:20px}
+.sp .app{position:relative;z-index:1}
+.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+@media(max-width:700px){.xmas-bar{font-size:13px;gap:8px;padding-left:12px;padding-right:12px}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
 </head>
 <body class="sp">
+  <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+  <div class="xmas-bar" role="note" aria-label="Seasonal greeting"><span class="xmas-star" aria-hidden="true">✦</span><span>Merry Christmas! Wishing you a restful break and happy studying.</span><span class="xmas-star" aria-hidden="true">✦</span></div>
   <div class="app">
     <header class="topbar">
       <button class="brand" id="ownerEntryTrigger" type="button"><span class="brand-mark" aria-hidden="true">✦</span>Study Plan</button>
@@ -774,6 +811,22 @@
     render();
     startSharedPlan().catch(()=>{sharedVersion=null;updateEditor();setStatus("Shared plan unavailable. Check your connection and reload.")});
     if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register(new URL("sw.js",document.baseURI)).catch(()=>{});
+  </script>
+  <script>
+    (()=>{
+      const canvas=document.getElementById("snow");
+      if(!canvas||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+      const ctx=canvas.getContext("2d");let flakes=[],w=0,h=0,frame=0;
+      const resize=()=>{const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+        const count=Math.min(70,Math.round(w/14));
+        flakes=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.8,s:Math.random()*.4+.25,d:Math.random()*Math.PI*2}))};
+      const draw=()=>{ctx.clearRect(0,0,w,h);ctx.fillStyle=document.body.classList.contains("dark")?"rgba(255,255,255,.55)":"rgba(120,140,155,.35)";ctx.beginPath();
+        for(const f of flakes){f.y+=f.s;f.d+=.01;f.x+=Math.sin(f.d)*.3;if(f.y>h+4){f.y=-4;f.x=Math.random()*w}ctx.moveTo(f.x+f.r,f.y);ctx.arc(f.x,f.y,f.r,0,Math.PI*2)}
+        ctx.fill();frame=requestAnimationFrame(draw)};
+      addEventListener("resize",resize);
+      document.addEventListener("visibilitychange",()=>{cancelAnimationFrame(frame);if(!document.hidden)frame=requestAnimationFrame(draw)});
+      resize();frame=requestAnimationFrame(draw);
+    })();
   </script>
 </body>
 </html>
