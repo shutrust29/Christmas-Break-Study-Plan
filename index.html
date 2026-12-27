@@ -298,13 +298,42 @@
 .sp .tag.biology{background:#ffe6d9;color:#b83a0c}.sp.dark .tag.biology{background:#3a2115;color:#ffb089}
 .sp .check.biology:checked{background:#ff5b24;border-color:#ff5b24}
 .sp .bottom-nav #navBiology.active{color:#b83a0c}.sp.dark .bottom-nav #navBiology.active{color:#ffb089}
-.xmas-bar{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:max(9px,env(safe-area-inset-top)) 16px 9px;background:var(--burgundy);color:var(--on-accent);border-bottom:2px solid var(--gold);font-size:14px;font-weight:700;line-height:1.4;text-align:center;text-wrap:balance}
+.xmas-bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 16px 10px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(0,0,0,.12) 14px 28px),var(--burgundy);color:var(--on-accent);border-bottom:2px solid var(--gold);font-size:14px;font-weight:700;line-height:1.4;text-align:center;text-wrap:balance}
 .xmas-bar .xmas-star{color:var(--gold);flex:none}
-.xmas-bar + .app{padding-top:20px}
+/* String of fairy lights hanging under the bar; two offset layers twinkle in alternation. */
+.xmas-bar::before,.xmas-bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;pointer-events:none;background-repeat:repeat-x}
+.xmas-bar::before{background-image:radial-gradient(circle at 50% 8px,#e5484d 0 3.5px,transparent 4px),radial-gradient(circle at 50% 8px,var(--gold) 0 3.5px,transparent 4px);background-size:72px 14px;background-position:0 0,48px 0;animation:twinkle 2.4s ease-in-out infinite}
+.xmas-bar::after{background-image:radial-gradient(circle at 50% 8px,#3fa66a 0 3.5px,transparent 4px);background-size:72px 14px;background-position:24px 0;animation:twinkle 2.4s ease-in-out 1.2s infinite}
+@keyframes twinkle{0%,100%{opacity:1;filter:drop-shadow(0 0 3px currentColor) brightness(1.15)}50%{opacity:.45;filter:none}}
+.xmas-bar + .app{padding-top:30px}
 .sp .app{position:relative;z-index:1}
+/* Snow-capped hero with faint gold sparkles. */
+.sp .hero{position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 35%,transparent);background:radial-gradient(rgba(212,175,55,.28) 1px,transparent 1.6px) 0 0/26px 26px,radial-gradient(circle at 100% 0,rgba(139,30,36,.6),transparent 52%),#0f3a22}
+.sp .hero::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;pointer-events:none;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.92) 0 10px,transparent 10.5px) 0 0/24px 16px repeat-x,linear-gradient(rgba(255,255,255,.92),rgba(255,255,255,.92)) 0 0/100% 5px no-repeat}
+.sp .hero{padding-top:38px}
+/* Snow piled on top of the boxes: lumpy drift above the edge plus a few short drips over it. */
+.sp .next,.sp .due,.sp .day-card{position:relative}
+.sp .next::before,.sp .due::before{content:"";position:absolute;left:14px;right:14px;top:-12px;height:28px;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(circle at 50% 100%,#fff 0 12px,transparent 12.5px) 0 0/34px 14px repeat-x,
+    radial-gradient(circle at 50% 100%,#fff 0 9px,transparent 9.5px) 17px 4px/34px 10px repeat-x,
+    linear-gradient(#fff,#fff) 0 13px/100% 6px no-repeat,
+    radial-gradient(ellipse 4px 7px at 50% 0,#fff 98%,transparent) 22px 18px/71px 10px repeat-x,
+    radial-gradient(ellipse 3px 5px at 50% 0,#fff 98%,transparent) 51px 18px/97px 8px repeat-x;
+  filter:drop-shadow(0 1px 1.5px rgba(16,40,28,.28))}
+.sp .due::before{left:12px;right:12px}
+.sp .day-card::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;pointer-events:none;z-index:1;
+  background:
+    linear-gradient(#fff,#fff) 0 0/100% 4px no-repeat,
+    radial-gradient(ellipse 9px 6px at 50% 0,#fff 98%,transparent) 0 2px/23px 8px repeat-x,
+    radial-gradient(ellipse 3px 6px at 50% 0,#fff 98%,transparent) 15px 6px/61px 8px repeat-x;
+  filter:drop-shadow(0 1px 1px rgba(16,40,28,.22))}
+.sp .next{margin-top:8px}
+.sp .day.today .day-card{border-top:3px solid var(--gold)}
+.sp .chip.today{box-shadow:0 0 0 2px var(--gold)}
 .snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-@media(max-width:700px){.xmas-bar{font-size:13px;gap:8px;padding-left:12px;padding-right:12px}}
-@media(prefers-reduced-motion:reduce){.snow{display:none}}
+@media(max-width:700px){.xmas-bar{font-size:13px;gap:8px;padding-left:12px;padding-right:12px}.sp .hero{padding-top:34px}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.xmas-bar::before,.xmas-bar::after{animation:none}}
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -818,9 +847,9 @@
       if(!canvas||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
       const ctx=canvas.getContext("2d");let flakes=[],w=0,h=0,frame=0;
       const resize=()=>{const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-        const count=Math.min(70,Math.round(w/14));
-        flakes=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.8,s:Math.random()*.4+.25,d:Math.random()*Math.PI*2}))};
-      const draw=()=>{ctx.clearRect(0,0,w,h);ctx.fillStyle=document.body.classList.contains("dark")?"rgba(255,255,255,.55)":"rgba(120,140,155,.35)";ctx.beginPath();
+        const count=Math.min(130,Math.round(w/9));
+        flakes=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.4+1,s:Math.random()*.5+.3,d:Math.random()*Math.PI*2}))};
+      const draw=()=>{ctx.clearRect(0,0,w,h);ctx.fillStyle=document.body.classList.contains("dark")?"rgba(255,255,255,.7)":"rgba(120,145,165,.45)";ctx.beginPath();
         for(const f of flakes){f.y+=f.s;f.d+=.01;f.x+=Math.sin(f.d)*.3;if(f.y>h+4){f.y=-4;f.x=Math.random()*w}ctx.moveTo(f.x+f.r,f.y);ctx.arc(f.x,f.y,f.r,0,Math.PI*2)}
         ctx.fill();frame=requestAnimationFrame(draw)};
       addEventListener("resize",resize);
