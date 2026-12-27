@@ -331,9 +331,33 @@
 .sp .next{margin-top:8px}
 .sp .day.today .day-card{border-top:3px solid var(--gold)}
 .sp .chip.today{box-shadow:0 0 0 2px var(--gold)}
+/* Day strip becomes a garland of hanging baubles. */
+.sp .strip{padding:22px 6px 16px;background:linear-gradient(color-mix(in srgb,var(--gold) 80%,transparent),color-mix(in srgb,var(--gold) 80%,transparent)) 0 7px/100% 2px no-repeat local}
+.sp .strip .chip{position:relative;overflow:visible;border:0;height:58px;border-radius:50% 50% 46% 46%/56% 56% 44% 44%;--bauble:var(--pine);background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.4),transparent 32%),var(--bauble);color:var(--on-accent);box-shadow:inset 0 -7px 10px rgba(0,0,0,.2),0 7px 12px -7px rgba(0,0,0,.45);transform-origin:50% -16px;transition:rotate .35s ease,scale .25s ease}
+.sp .strip .chip:nth-child(3n+2){--bauble:var(--burgundy)}
+.sp .strip .chip:nth-child(3n){--bauble:#8a6a12}
+.sp .strip .chip span{color:rgba(255,250,240,.88)}
+.sp .strip .chip::before{content:"";position:absolute;left:50%;top:-15px;width:1.5px;height:12px;background:var(--gold);translate:-50% 0}
+.sp .strip .chip::after{content:"";position:absolute;left:50%;top:-6px;width:14px;height:7px;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,#a8871f,#f0d77a 45%,#a8871f);translate:-50% 0}
+.sp .strip .chip:hover{rotate:-7deg}
+.sp .strip .chip.deadline{--bauble:var(--burgundy);box-shadow:inset 0 0 0 2px var(--gold),inset 0 -7px 10px rgba(0,0,0,.2),0 7px 12px -7px rgba(0,0,0,.45)}
+.sp .strip .chip.deadline span{color:#f3d987}
+.sp .strip .chip.done{--bauble:#d3ead9;color:#124a2a}.sp .strip .chip.done span{color:#124a2a}
+.sp .strip .chip.today{--bauble:var(--pine);scale:1.1;box-shadow:0 0 0 2px var(--gold),0 0 18px 3px rgba(212,175,55,.55),inset 0 -7px 10px rgba(0,0,0,.2);animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+/* Deadline cards as stitched gift tags. */
+.sp .due{outline:1.5px dashed color-mix(in srgb,var(--gold) 80%,transparent);outline-offset:-7px;transition:rotate .25s ease,translate .25s ease}
+.sp .due:nth-child(odd){rotate:-.8deg}.sp .due:nth-child(even){rotate:.8deg}
+.sp .due:hover{rotate:0deg;translate:0 -2px}
+.sp .due::after{content:"";position:absolute;top:18px;right:18px;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.3),0 0 0 2px var(--gold)}
+/* Progress ring hangs in the hero like an ornament. */
+.sp .pring{border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.22),transparent 38%),radial-gradient(circle,#a3262d,#6b151a 72%);box-shadow:0 14px 26px -12px rgba(0,0,0,.6)}
+.sp .pring::before{content:"";position:absolute;left:50%;top:-11px;width:28px;height:14px;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#a8871f,#f0d77a 45%,#a8871f);translate:-50% 0;z-index:1}
+.sp .pring::after{content:"";position:absolute;left:50%;bottom:calc(100% + 10px);width:2px;height:400px;background:var(--gold);translate:-50% 0}
+.sp .ring-text small{color:#f3e3c8}
 .snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 @media(max-width:700px){.xmas-bar{font-size:13px;gap:8px;padding-left:12px;padding-right:12px}.sp .hero{padding-top:34px}}
-@media(prefers-reduced-motion:reduce){.snow{display:none}.xmas-bar::before,.xmas-bar::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.xmas-bar::before,.xmas-bar::after,.sp .strip .chip.today{animation:none}}
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
   <meta name="twitter:card" content="summary_large_image">
