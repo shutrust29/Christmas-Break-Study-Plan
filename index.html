@@ -301,7 +301,7 @@
     </section>
     <section class="flexible-section" id="englishSection" aria-labelledby="englishHeading" hidden>
       <article class="day">
-        <div class="day-head"><div><h2 id="englishHeading">English</h2><div class="tags"><span class="tag english">English</span><span class="tag deadline">Any day</span></div></div><span class="flexible-deadline">Due Tuesday 12 Jan · no time set</span></div>
+        <div class="day-head"><div><h2 id="englishHeading">English</h2><div class="tags"><span class="tag english">English</span><span class="tag deadline">Any day</span></div></div><span class="flexible-deadline">Due Saturday 9 Jan · no time set</span></div>
         <div id="englishTasks"></div>
       </article>
     </section>
@@ -333,9 +333,8 @@
       {id:"2027-01-06",date:"Wed 6 Jan 2027",tasks:[["m-28","math","Math · Day 15 · Ch 5: Geometry","","Trigonometry","1H: 213-220",""]]},
       {id:"2027-01-07",date:"Thu 7 Jan 2027",tasks:[["m-29","math","Math · Day 16 · Ch 5: Geometry","","3D trigonometry","1H: 251-255",""],["m-30","math","Math · Day 16 · Ch 5: Geometry","","Similarity and symmetry","2H: 248-255",""],["p-13","physics","Physics · Day 8 of 8","REVISE","Everything covered in Chapter 4","Chapter 4 notes",""]]},
       {id:"2027-01-08",date:"Fri 8 Jan 2027",deadline:true,tasks:[["m-31","math","Mathematics · Final Deadline","UPLOAD DEADLINE","Upload all Mathematics assignments to the website by 11:59 pm at the latest","Due 11:59 pm","Final submission deadline for the Christmas Break Mathematics plan."]]},
-      {id:"2027-01-09",date:"Sat 9 Jan 2027",deadline:true,tasks:[["p-14","physics","Physics · Final Deadline","UPLOAD DEADLINE","Upload all Physics assignments to the website by 10:00 pm at the latest","Due 10:00 pm","Final submission deadline for the Christmas Break Physics plan."],["c-final-deadline","chemistry","Chemistry · Final Deadline","DEADLINE","Finish all Chemistry homework by Saturday 9 January","Due Sat 9 Jan","No time set."]]},
-      {id:"2027-01-11",date:"Mon 11 Jan 2027",deadline:true,tasks:[["bio-final-deadline","biology","Biology · Final Deadline","DEADLINE","Finish all Biology work by Monday 11 January","Due Mon 11 Jan","No time set."]]},
-      {id:"2027-01-12",date:"Tue 12 Jan 2027",deadline:true,tasks:[["english-theme-2","english","English · Final Deadline","DEADLINE","Prepare and study ALL of theme 2 questions in the notes","Due Tue 12 Jan","No time set."]]}
+      {id:"2027-01-09",date:"Sat 9 Jan 2027",deadline:true,tasks:[["p-14","physics","Physics · Final Deadline","UPLOAD DEADLINE","Upload all Physics assignments to the website by 10:00 pm at the latest","Due 10:00 pm","Final submission deadline for the Christmas Break Physics plan."],["c-final-deadline","chemistry","Chemistry · Final Deadline","DEADLINE","Finish all Chemistry homework by Saturday 9 January","Due Sat 9 Jan","No time set."],["english-theme-2","english","English · Final Deadline","DEADLINE","Prepare and study ALL of theme 2 questions in the notes","Due Sat 9 Jan","No time set."]]},
+      {id:"2027-01-12",date:"Tue 12 Jan 2027",deadline:true,tasks:[["bio-final-deadline","biology","Biology · Final Deadline","DEADLINE","Finish all Biology work by Tuesday 12 January","Due Tue 12 Jan","No time set."]]}
     ];
     // Each pair shares the same task ID, so completing it on either day
     // updates the other day as well without changing existing saved progress.
@@ -366,7 +365,7 @@
       ["chem-flex-p4-2019","chemistry","Chemistry · Paper 4 · 2019","PAST PAPER","Chemistry Past Paper 4 — 2019","Paper 4 · 2019","Complete any day before the deadline."],
       ["chem-flex-p4-2020","chemistry","Chemistry · Paper 4 · 2020","PAST PAPER","Chemistry Past Paper 4 — 2020","Paper 4 · 2020","Complete any day before the deadline."]
     ];
-    const englishTask=["english-theme-2","english","English · Theme 2","STUDY","Prepare and study ALL of theme 2 questions in the notes","Notes","Due Tuesday 12 Jan · no time set"];
+    const englishTask=["english-theme-2","english","English · Theme 2","STUDY","Prepare and study ALL of theme 2 questions in the notes","Notes","Due Saturday 9 Jan · no time set"];
     const paperExams={
   "chem-flex-p2-2018": [
     { name: "March 2018 · Variant 22", questions: "Q1, 2, 3, 4, 5, 6, 9, 14, 17, 19, 20, 21, 22, 23, 24, 26, 35" },
@@ -559,8 +558,8 @@
         ["math","Mathematics","Upload all assignments by <b>Fri 8 Jan · 11:59 pm</b>","2027-01-08","day-2027-01-08"],
         ["physics","Physics","Upload all assignments by <b>Sat 9 Jan · 10:00 pm</b>","2027-01-09","day-2027-01-09"],
         ["chemistry","Chemistry","Finish all homework by <b>Sat 9 Jan</b>",flexibleDueDate,"flexibleSection"],
-        ["biology","Biology","Finish all Biology work by <b>Mon 11 Jan</b> · no time set","2027-01-11","day-2027-01-11"],
-        ["english","English","Prepare and study theme 2 questions by <b>Tue 12 Jan</b> · no time set","2027-01-12","day-2027-01-12"]
+        ["biology","Biology","Finish all Biology work by <b>Tue 12 Jan</b> · no time set","2027-01-12","day-2027-01-12"],
+        ["english","English","Prepare and study theme 2 questions by <b>Sat 9 Jan</b> · no time set","2027-01-09","day-2027-01-09"]
       ];
       const host=document.getElementById("dueGroup");
       host.innerHTML=cards.map(([subject,title,text,date],i)=>{
@@ -601,7 +600,7 @@
       const section=document.getElementById("englishSection"),host=document.getElementById("englishTasks"),done=!!completed[englishTask[0]];
       const matchesSubject=filter==="all"||filter==="english"||filter==="incomplete"||filter==="completed";
       const matchesStatus=(filter!=="incomplete"||!done)&&(filter!=="completed"||done);
-      const matchesSearch=!query||[...englishTask,"Tuesday 12 January 2027"].join(" ").toLowerCase().includes(query);
+      const matchesSearch=!query||[...englishTask,"Saturday 9 January 2027"].join(" ").toLowerCase().includes(query);
       section.hidden=!(matchesSubject&&matchesStatus&&matchesSearch);
       host.innerHTML="";
       if(!section.hidden){
