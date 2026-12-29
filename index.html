@@ -270,6 +270,18 @@
     .sp .editor-panel h2,.sp .shared-homework h2{font-size:17px;margin:0 0 8px}.sp .editor-panel p{font-size:13px;color:var(--muted)}
     .sp .edit-row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:10px 0}.sp .edit-row label{display:grid;gap:4px;flex:1 1 150px;font-size:12px;font-weight:700}.sp .edit-row input,.sp .edit-row select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
     .sp .editor-panel button{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--card);color:var(--text);font-weight:700;cursor:pointer}.sp .editor-panel .primary{background:#df6327;color:white;border-color:#df6327}.sp .shared-homework .task{background:var(--card)}.sp .edit-list-item{padding:8px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sp .edit-list-item span{flex:1;min-width:120px}.sp [hidden]{display:none!important}
+
+    /* Hide the duplicate subject bar on phones, while keeping search. */
+    @media (max-width: 700px) {
+      .sp .toolbar .filters { display: none; }
+    }
+    /* Match each selected subject to its existing colour. */
+    .sp .filter.active[data-filter="biology"] { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+    .sp .filter.active[data-filter="english"] { background: #facc15; border-color: #facc15; color: #1c1915; }
+    .sp .bottom-nav #navBiology.active { color: #b91c1c; }
+    .sp.dark .bottom-nav #navBiology.active { color: #f87171; }
+    .sp .bottom-nav #navEnglish.active { color: #a16207; }
+    .sp.dark .bottom-nav #navEnglish.active { color: #facc15; }
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
   <meta name="twitter:card" content="summary_large_image">
