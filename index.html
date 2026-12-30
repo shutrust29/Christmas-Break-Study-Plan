@@ -282,6 +282,14 @@
     .sp.dark .bottom-nav #navBiology.active { color: #f87171; }
     .sp .bottom-nav #navEnglish.active { color: #a16207; }
     .sp.dark .bottom-nav #navEnglish.active { color: #facc15; }
+    /* Keep the laptop dashboard compact when today's task list is short. */
+    @media (min-width: 821px) {
+      .sp .board { grid-template-columns: minmax(0, 1fr); }
+      .sp .board .due-group { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1200px) {
+      .sp .board .due-group { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
 </style>
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
   <meta name="twitter:card" content="summary_large_image">
